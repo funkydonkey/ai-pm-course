@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI for PM - Course Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#1b1c1c",
+                        "inverse-primary": "#b1c5ff",
+                        "on-tertiary-container": "#d4c9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e4e2e1",
+                        "surface": "#fbf9f8",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f3f0f0",
+                        "on-background": "#1b1c1c",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#1d0061",
+                        "surface-container": "#f0eded",
+                        "secondary-fixed": "#e4e2e1",
+                        "outline": "#737785",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary": "#ffffff",
+                        "primary": "#003b93",
+                        "tertiary-container": "#5c43bc",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "background": "#fbf9f8",
+                        "on-secondary-fixed-variant": "#474747",
+                        "surface-tint": "#1357c9",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "surface-container-high": "#eae8e7",
+                        "on-tertiary-fixed-variant": "#4a2ea9",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#0051c3",
+                        "on-primary-container": "#beceff",
+                        "surface-bright": "#fbf9f8",
+                        "on-secondary-container": "#656464",
+                        "outline-variant": "#c3c6d6",
+                        "surface-dim": "#dcd9d9",
+                        "tertiary-fixed-dim": "#cbbeff",
+                        "surface-variant": "#e4e2e1",
+                        "on-surface-variant": "#434653",
+                        "secondary": "#5f5e5e",
+                        "on-primary-fixed-variant": "#00419f",
+                        "tertiary-fixed": "#e6deff",
+                        "secondary-fixed-dim": "#c8c6c6",
+                        "secondary-container": "#e4e2e1",
+                        "tertiary": "#4427a3",
+                        "on-primary-fixed": "#001947",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#1b1c1c"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
+<div class="flex justify-between items-center h-16 px-6 md:px-12 w-full mx-auto">
+<div class="text-xl font-bold tracking-tighter text-blue-900 dark:text-blue-200">AI for PM</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-blue-700 dark:text-blue-400 font-semibold border-b-2 border-blue-700 dark:border-blue-400 pb-1" href="#">Courses</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors duration-200" href="#">Resources</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors duration-200" href="#">Community</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50 transition-colors duration-200 cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined text-zinc-600 dark:text-zinc-400" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-800">
+<img alt="User profile" data-alt="Close up portrait of a professional male in a soft-lit office environment with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2wC5VkfV92OuI4iKKarNgKKnJztxhoMGhRO9WafA9qpV0mM4WdHVUbr02p8AmRnQhqC3Z4lbBq3a8v-9Xpy0LdlDUkc4iQ0QXxlxZAbBTLBdRZGkw215qk_M2IxMhFyOMGd51666Q8dLh8omj7dSFLEKor40qZFu4to3avn_t_4h48c6VG5ZqkN7bQftA7ZYv9kYibOZvL5aRk0p14bIhH1W52ea2xBfVCUo820TWFcYiiupjcxC9Au2BXsvOoJjtduoY2JPguVlf"/>
+</div>
+</div>
+</div>
+<div class="bg-zinc-100/50 dark:bg-zinc-800/50 h-px w-full absolute bottom-0"></div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="h-screen w-72 fixed left-0 top-16 hidden lg:flex flex-col bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800">
+<div class="flex flex-col p-6 gap-6">
+<div class="space-y-1">
+<h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">Mastering AI PM</h2>
+<p class="text-xs font-medium text-blue-700 dark:text-blue-400">65% Completed</p>
+<div class="w-full bg-zinc-200 dark:bg-zinc-800 h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-white py-2.5 rounded-lg text-sm font-semibold shadow-sm hover:opacity-90 transition-opacity">
+                Continue Learning
+            </button>
+<nav class="flex flex-col gap-1 mt-4">
+<!-- Navigation Items -->
+<a class="flex items-center gap-3 p-3 bg-white dark:bg-zinc-800 text-blue-700 dark:text-blue-400 shadow-sm rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="school">school</span>
+<span class="font-sans text-sm font-medium">Introduction to AI</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="psychology">psychology</span>
+<span class="font-sans text-sm font-medium">LLM Fundamentals</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="terminal">terminal</span>
+<span class="font-sans text-sm font-medium">Prompt Engineering for PMs</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="database">database</span>
+<span class="font-sans text-sm font-medium">Data Strategy</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="reorder">reorder</span>
+<span class="font-sans text-sm font-medium">AI Product Lifecycle</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="gavel">gavel</span>
+<span class="font-sans text-sm font-medium">Ethics &amp; Governance</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-sans text-sm font-medium">User Experience for AI</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="workspace_premium">workspace_premium</span>
+<span class="font-sans text-sm font-medium">Final Capstone</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-2">
+<a class="flex items-center gap-3 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-sans text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help_outline">help_outline</span>
+<span class="font-sans text-sm font-medium">Help Center</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-72 pt-24 pb-12 px-6 md:px-12 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="max-w-2xl">
+<span class="text-primary font-semibold tracking-wider text-xs uppercase mb-2 block">Learning Path</span>
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface leading-tight">Mastering AI for <br/>Product Management</h1>
+<p class="mt-4 text-secondary leading-relaxed max-w-lg">From zero to production. Understand the core mechanics of LLMs and how to leverage them in the modern product lifecycle.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl min-w-[240px]">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-on-surface uppercase tracking-widest">Progress</span>
+<span class="text-sm font-mono text-primary">65%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]" style="box-shadow: 0 0 10px rgba(0,59,147,0.3)"></div>
+</div>
+<p class="text-[10px] mt-3 text-outline uppercase tracking-tighter">5 of 8 modules completed</p>
+</div>
+</header>
+<!-- Lesson Grid (Asymmetric Bento Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Lesson 1: Featured/Active -->
+<div class="md:col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-[0_40px_60px_-15px_rgba(27,28,28,0.05)] border border-outline-variant/10 group cursor-pointer transition-all hover:bg-surface-container-low">
+<div class="flex justify-between items-start mb-12">
+<div class="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<span class="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full uppercase tracking-widest">In Progress</span>
+</div>
+<h3 class="text-2xl font-bold tracking-tight mb-2">1. Introduction to AI PM</h3>
+<p class="text-secondary text-sm mb-6 max-w-md">Setting the foundation: Why AI is changing the PM role and what core competencies you need to stay relevant.</p>
+<div class="flex items-center gap-6 pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="text-xs font-medium">45 min</span>
+</div>
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="play_circle">play_circle</span>
+<span class="text-xs font-medium">8 Lessons</span>
+</div>
+</div>
+</div>
+<!-- Lesson 2 -->
+<div class="md:col-span-4 bg-surface-container-low p-6 rounded-xl flex flex-col justify-between hover:bg-surface-container-highest transition-colors cursor-pointer border border-transparent hover:border-outline-variant/20">
+<div>
+<div class="flex justify-between mb-8">
+<div class="h-10 w-10 bg-surface-container-highest rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-lg font-bold tracking-tight">2. LLM Fundamentals</h3>
+<p class="text-xs text-secondary mt-2">Tokens, temperature, and training data basics.</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">32 min</span>
+<span class="text-[10px] font-bold text-primary">COMPLETE</span>
+</div>
+</div>
+<!-- Lesson 3 -->
+<div class="md:col-span-4 bg-surface-container-low p-6 rounded-xl flex flex-col justify-between hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div>
+<div class="flex justify-between mb-8">
+<div class="h-10 w-10 bg-surface-container-highest rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-lg font-bold tracking-tight">3. Prompt Engineering</h3>
+<p class="text-xs text-secondary mt-2">Iterative prompt design and system instructions.</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">55 min</span>
+<span class="text-[10px] font-bold text-primary">COMPLETE</span>
+</div>
+</div>
+<!-- Lesson 4 -->
+<div class="md:col-span-4 bg-surface-container-low p-6 rounded-xl flex flex-col justify-between hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div>
+<div class="flex justify-between mb-8">
+<div class="h-10 w-10 bg-surface-container-highest rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-lg font-bold tracking-tight">4. Data Strategy</h3>
+<p class="text-xs text-secondary mt-2">Fine-tuning, RAG, and data governance for PMs.</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">40 min</span>
+<span class="text-[10px] font-bold text-primary">COMPLETE</span>
+</div>
+</div>
+<!-- Lesson 5 -->
+<div class="md:col-span-4 bg-surface-container-low p-6 rounded-xl flex flex-col justify-between hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div>
+<div class="flex justify-between mb-8">
+<div class="h-10 w-10 bg-surface-container-highest rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="reorder">reorder</span>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-lg font-bold tracking-tight">5. Product Lifecycle</h3>
+<p class="text-xs text-secondary mt-2">Adapting Agile for the uncertainty of AI models.</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">50 min</span>
+<span class="text-[10px] font-bold text-primary">COMPLETE</span>
+</div>
+</div>
+<!-- Lesson 6: High Elevation/Visual Break -->
+<div class="md:col-span-12 relative overflow-hidden rounded-xl h-48 group cursor-pointer">
+<img alt="Abstract digital art" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Dark aesthetic 3D rendering of glowing neural network paths and futuristic digital nodes in deep blue and violet tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc8Fw4Qr8OvZ71mE3cSAX6Zf9knKZK0fmygWjN8wn-1jHQKqqDvJRcAKWYFF-iQUq_1-ABvAb7J6v7cdjBRJgVvESd8lsB9CXSd_ajDyTmglY4P01Bj2aV49xuQggW_AG26X1hZhkFE0VE33VJXtt2XFXdvAZSrFhGfH_Xzc3jWtPx-Lgxl4ebH_MB_-kjKiG12Rz7mMhqoL2MKNoaKnOwIFJZ3phLrQihXgxchyLdnoDBsYy5tKiHHxVSNB8Hb9c7X48cjvyHdcAU"/>
+<div class="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-transparent flex items-center px-12">
+<div class="max-w-md">
+<span class="text-[10px] font-bold text-blue-200 uppercase tracking-widest">Upcoming</span>
+<h3 class="text-2xl font-bold text-white mt-1">6. Ethics &amp; Governance</h3>
+<p class="text-blue-100/70 text-sm mt-2">Bias mitigation and the legal landscape of generative AI.</p>
+</div>
+</div>
+<div class="absolute right-12 top-1/2 -translate-y-1/2">
+<div class="h-12 w-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/20">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+<!-- Lesson 7 -->
+<div class="md:col-span-6 bg-surface-container-low p-6 rounded-xl flex items-start gap-6 hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div class="h-12 w-12 bg-surface-container-highest rounded-lg flex-shrink-0 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h3 class="text-lg font-bold tracking-tight">7. User Experience for AI</h3>
+<p class="text-xs text-secondary mt-1">Mental models and managing user expectations in stochastic systems.</p>
+<div class="flex items-center gap-4 mt-4">
+<span class="text-[10px] font-mono text-outline uppercase">65 min</span>
+<span class="px-2 py-0.5 bg-zinc-200 text-zinc-600 text-[10px] font-bold rounded uppercase">Locked</span>
+</div>
+</div>
+</div>
+<!-- Lesson 8 -->
+<div class="md:col-span-6 bg-surface-container-low p-6 rounded-xl flex items-start gap-6 hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div class="h-12 w-12 bg-surface-container-highest rounded-lg flex-shrink-0 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="workspace_premium">workspace_premium</span>
+</div>
+<div>
+<h3 class="text-lg font-bold tracking-tight">8. Final Capstone</h3>
+<p class="text-xs text-secondary mt-1">Build and pitch your own AI-native product strategy document.</p>
+<div class="flex items-center gap-4 mt-4">
+<span class="text-[10px] font-mono text-outline uppercase">120 min</span>
+<span class="px-2 py-0.5 bg-zinc-200 text-zinc-600 text-[10px] font-bold rounded uppercase">Locked</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
+<div class="flex flex-col items-center justify-center gap-6 px-8 max-w-7xl mx-auto">
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-600 hover:underline transition-all cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-600 hover:underline transition-all cursor-pointer" href="#">Terms of Service</a>
+<a class="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-600 hover:underline transition-all cursor-pointer" href="#">Contact Support</a>
+<a class="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-600 hover:underline transition-all cursor-pointer" href="#">Careers</a>
+</div>
+<p class="text-xs font-medium text-zinc-400 dark:text-zinc-500">© 2024 AI for Product Management. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

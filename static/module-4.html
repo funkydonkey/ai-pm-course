@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html class="dark" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Модуль 4: Анализ данных без кода — AI.PM_LABS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-primary": "#690100",
+                "on-secondary": "#2f3131",
+                "primary-fixed-dim": "#ffb4a8",
+                "surface-container-high": "#2a2a2a",
+                "on-secondary-fixed-variant": "#454747",
+                "surface-bright": "#393939",
+                "secondary-fixed": "#e3e2e2",
+                "inverse-surface": "#e2e2e2",
+                "secondary-container": "#454747",
+                "on-primary-container": "#5c0000",
+                "error-container": "#93000a",
+                "surface-tint": "#ffb4a8",
+                "primary-container": "#ff5540",
+                "secondary-fixed-dim": "#c6c6c6",
+                "on-tertiary": "#2d3133",
+                "inverse-on-surface": "#303030",
+                "on-tertiary-fixed-variant": "#444749",
+                "surface-container-low": "#1b1b1b",
+                "on-primary-fixed-variant": "#930100",
+                "background": "#131313",
+                "on-tertiary-fixed": "#191c1e",
+                "surface-container-lowest": "#0e0e0e",
+                "outline": "#b18780",
+                "surface-dim": "#131313",
+                "error": "#ffb4ab",
+                "on-surface-variant": "#ebbbb4",
+                "inverse-primary": "#c00100",
+                "primary-fixed": "#ffdad4",
+                "on-primary-fixed": "#410000",
+                "primary": "#ffb4a8",
+                "on-secondary-container": "#b5b5b5",
+                "secondary": "#c6c6c6",
+                "on-secondary-fixed": "#1a1c1c",
+                "surface-container": "#1f1f1f",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "on-error-container": "#ffdad6",
+                "tertiary-fixed": "#e0e3e5",
+                "on-surface": "#e2e2e2",
+                "surface-container-highest": "#353535",
+                "surface-variant": "#353535",
+                "tertiary": "#c4c7c9",
+                "tertiary-container": "#8e9193",
+                "on-background": "#e2e2e2",
+                "on-error": "#690005",
+                "outline-variant": "#603e39",
+                "on-tertiary-container": "#272a2c",
+                "surface": "#131313"
+            },
+            fontFamily: {
+                "headline": ["Space Grotesk", "Inter", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Space Grotesk", "Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+    },
+}
+</script>
+<style>
+.dot-matrix {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+.glass-panel {
+    backdrop-filter: blur(20px);
+    background-color: rgba(53, 53, 53, 0.6);
+}
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+}
+
+/* Content prose styles */
+.module-prose p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose h3 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+.module-prose h4 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 1.75rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+}
+.module-prose strong {
+    color: #e2e2e2;
+    font-weight: 600;
+}
+.module-prose em {
+    color: rgba(226, 226, 226, 0.7);
+}
+.module-prose a {
+    color: #ffb4a8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.module-prose a:hover {
+    color: #ffdad4;
+}
+.module-prose blockquote {
+    border-left: 3px solid #ffb4a8;
+    padding: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+    background: rgba(31, 31, 31, 0.8);
+    border-radius: 0 0.125rem 0.125rem 0;
+}
+.module-prose blockquote p {
+    margin-bottom: 0.5rem;
+    color: rgba(226, 226, 226, 0.7);
+    font-style: italic;
+}
+.module-prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+.module-prose pre {
+    background: #0e0e0e;
+    border: 1px solid rgba(96, 62, 57, 0.3);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.module-prose pre code {
+    color: rgba(226, 226, 226, 0.75);
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+}
+.module-prose code {
+    background: rgba(31, 31, 31, 0.8);
+    color: #ffb4a8;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.125rem;
+    font-size: 0.875em;
+    border: 1px solid rgba(96, 62, 57, 0.2);
+}
+.module-prose ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+}
+.module-prose ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    width: 6px;
+    height: 6px;
+    background: #ffb4a8;
+    border-radius: 1px;
+}
+.module-prose ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+    counter-reset: ol-counter;
+}
+.module-prose ol > li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+    counter-increment: ol-counter;
+}
+.module-prose ol > li::before {
+    content: counter(ol-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffb4a8;
+    background: rgba(255, 85, 64, 0.12);
+    width: 1.4rem;
+    height: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.125rem;
+}
+/* Nested lists */
+.module-prose ul ul,
+.module-prose ol ul,
+.module-prose ul ol,
+.module-prose ol ol {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+.module-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+}
+.module-prose thead th {
+    font-family: "Inter", sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(226, 226, 226, 0.6);
+    background: #1b1b1b;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.3);
+    font-weight: 600;
+}
+.module-prose tbody td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.12);
+    color: rgba(226, 226, 226, 0.75);
+    vertical-align: top;
+}
+.module-prose tbody tr:hover {
+    background: rgba(42, 42, 42, 0.4);
+}
+.module-prose hr {
+    border: none;
+    height: 1px;
+    background: rgba(96, 62, 57, 0.25);
+    margin: 2rem 0;
+}
+.module-prose .note,
+.module-prose .data-block {
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin: 1rem 0;
+}
+.module-prose .step-label {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: #ffb4a8;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.module-prose .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+/* Checklist items */
+.module-prose .checklist {
+    list-style: none;
+    padding-left: 0;
+}
+.module-prose .checklist li {
+    padding-left: 0;
+    margin-bottom: 0.4rem;
+}
+.module-prose .checklist li::before {
+    display: none;
+}
+.module-prose .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: rgba(226, 226, 226, 0.75);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.module-prose .checklist input[type="checkbox"] {
+    margin-top: 0.3rem;
+    accent-color: #ffb4a8;
+    flex-shrink: 0;
+}
+
+/* Module completion checkbox */
+.completion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+.completion-checkbox:hover {
+    border-color: rgba(255, 180, 168, 0.3);
+    background: rgba(42, 42, 42, 0.5);
+}
+.completion-checkbox input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: #ffb4a8;
+    cursor: pointer;
+}
+.completion-checkbox span {
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(226, 226, 226, 0.7);
+}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-8 h-16">
+    <a href="/" class="font-headline text-xl font-bold text-on-surface tracking-tighter hover:text-primary transition-colors">AI.PM_LABS</a>
+    <a class="font-body uppercase tracking-[0.05em] text-sm text-on-surface/60 hover:text-primary transition-colors duration-300 flex items-center space-x-1" href="/"><span class="material-symbols-outlined text-base">arrow_back</span><span>Все модули</span></a>
+</nav>
+
+<!-- Main Content -->
+<main class="pt-20 pb-16 min-h-screen">
+    <div class="max-w-4xl mx-auto px-6 md:px-8">
+
+        <!-- Back link -->
+        <a href="/" class="inline-flex items-center space-x-2 text-on-surface/50 hover:text-primary transition-colors mb-8 group">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            <span class="font-body text-xs tracking-[0.1em] uppercase">Назад к модулям</span>
+        </a>
+
+        <!-- Module Header -->
+        <header class="mb-12">
+            <!-- Phase label -->
+            <div class="flex items-center space-x-4 mb-4">
+                <span class="font-headline text-[0.6875rem] text-primary tracking-[0.3em] uppercase opacity-80">MODULE_04</span>
+                <div class="h-[1px] w-12 bg-outline-variant/30"></div>
+                <span class="font-body text-[0.6875rem] text-on-surface/40 tracking-[0.3em] uppercase">Средний</span>
+            </div>
+            <!-- Title -->
+            <h1 class="font-body text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter text-on-surface mb-6">Анализ данных без кода</h1>
+            <!-- Meta badges -->
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-yellow-400">
+                    <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+                    <span>Средний</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-headline text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">analytics</span>
+                    <span>ChatGPT / Claude</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">schedule</span>
+                    <span>40 мин</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <article class="module-page">
+
+            <!-- Section: Теория -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Теория</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">THEORY</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p>Ты -- PM. Ты не пишешь SQL-запросы каждый день (хотя было бы неплохо). Но тебе постоянно нужно анализировать данные: retention падает, конверсия в платную подписку ниже таргета, DAU стагнирует. Раньше для этого нужно было ждать аналитика, дата-сайентиста или мучиться с Excel. Теперь у тебя есть Code Interpreter в ChatGPT и Artifacts в Claude.</p>
+
+                <h4>Как это работает</h4>
+                <p>ChatGPT Code Interpreter -- это встроенная среда, где AI может запускать Python-код прямо в чате. Ты загружаешь CSV или Excel-файл, описываешь словами, что хочешь узнать, и AI пишет код, запускает его и показывает результат -- графики, таблицы, инсайты. Claude с функцией Artifacts делает нечто похожее: генерирует интерактивные визуализации и аналитические отчёты.</p>
+                <p>Тебе не нужно знать Python. Тебе нужно знать, какие вопросы задавать.</p>
+
+                <h4>Какие данные ты можешь анализировать</h4>
+                <p>Вот типичные PM-задачи, которые теперь решаются за минуты:</p>
+                <ul>
+                  <li><strong>Retention-анализ:</strong> D1, D7, D30 retention по когортам. "Покажи, как retention D7 менялся от месяца к месяцу за последний год. Есть ли тренд?"</li>
+                  <li><strong>Конверсионные воронки:</strong> "Какой % пользователей, начавших onboarding, доходит до первого урока? Где самый большой drop-off?"</li>
+                  <li><strong>Когортный анализ:</strong> "Разбей пользователей по месяцу регистрации и покажи их retention кривые. Какая когорта самая сильная?"</li>
+                  <li><strong>DAU/MAU и stickiness:</strong> "Как менялся DAU/MAU ratio за последние 6 месяцев? Становимся ли мы привычкой?"</li>
+                  <li><strong>Revenue-метрики:</strong> "Какой ARPU и ARPPU по месяцам? Как конверсия в платную подписку коррелирует с количеством завершённых уроков?"</li>
+                </ul>
+
+                <h4>Workflow анализа данных с AI</h4>
+                <ol>
+                  <li><strong>Подготовь данные:</strong> CSV или Excel с чистыми заголовками колонок. Чем чище данные -- тем лучше результат.</li>
+                  <li><strong>Загрузи и опиши:</strong> Загрузи файл и опиши контекст: "Это ежемесячные метрики мобильного приложения для изучения языков. Каждая строка -- один месяц."</li>
+                  <li><strong>Начни с обзора:</strong> "Покажи summary статистику по всем колонкам. Есть ли пропуски в данных?"</li>
+                  <li><strong>Задавай конкретные вопросы:</strong> "Построй график retention D7 по месяцам. Добавь линию тренда."</li>
+                  <li><strong>Проси визуализации:</strong> "Построй тепловую карту корреляций между всеми метриками."</li>
+                  <li><strong>Запрашивай инсайты:</strong> "Какие аномалии ты видишь в данных? Что может объяснять падение retention в марте?"</li>
+                </ol>
+
+                <h4>Распространённые ошибки (и как их избежать)</h4>
+                <ul>
+                  <li><strong>AI "видит" паттерны, которых нет.</strong> Correlation != causation. Если AI говорит "DAU растёт одновременно с температурой на улице, значит тёплая погода влияет на usage" -- это может быть совпадение. Всегда проси обоснование и проверяй здравым смыслом.</li>
+                  <li><strong>Галлюцинации на малых выборках.</strong> На 10 точках данных AI может найти "статистически значимый тренд", которого нет. Проси p-value и confidence intervals.</li>
+                  <li><strong>"Красивый график -- значит правильный".</strong> AI рисует впечатляющие визуализации, но оси могут быть неправильными, масштаб -- обманчивым, или данные -- неправильно агрегированными. Всегда проверяй: совпадают ли цифры на графике с тем, что ты знаешь из дашборда?</li>
+                  <li><strong>Чувствительные данные.</strong> Не загружай в ChatGPT файлы с PII пользователей, финансовыми деталями или NDA-материалами. Используй агрегированные, анонимизированные данные.</li>
+                </ul>
+
+                <h4>Когда доверять, а когда проверять</h4>
+                <p>Доверяй AI в: базовых расчётах, визуализациях, поиске аномалий. Проверяй: интерпретации причинно-следственных связей, рекомендации на основе данных, статистическую значимость. Всегда перепроверяй ключевые числа, которые ты собираешься показать стейкхолдерам.</p>
+                </div>
+            </section>
+
+            <!-- Section: Пример -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Пример</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">EXAMPLE</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p><strong>Сценарий:</strong> У тебя есть ежемесячные метрики приложения Babel за 12 месяцев. Нужно подготовить аналитический отчёт для руководства.</p>
+
+                <h4>Описание датасета</h4>
+                <pre class="data-block"><code>Таблица: monthly_metrics_babel.csv
+Период: Январь 2025 — Декабрь 2025
+Колонки:
+- month (YYYY-MM)
+- dau (daily active users, среднее за месяц)
+- mau (monthly active users)
+- new_users (новые регистрации за месяц)
+- retention_d1 (% вернувшихся на следующий день)
+- retention_d7 (% вернувшихся через 7 дней)
+- retention_d30 (% вернувшихся через 30 дней)
+- lessons_completed (среднее количество пройденных уроков на юзера)
+- revenue (выручка в USD)
+- paid_users (количество платящих пользователей)
+- paid_conversion_rate (% от MAU, ставших платящими)</code></pre>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>month</th><th>dau</th><th>mau</th><th>new_users</th><th>ret_d1</th><th>ret_d7</th><th>ret_d30</th><th>lessons</th><th>revenue</th><th>paid</th><th>conv%</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>2025-01</td><td>45,000</td><td>320,000</td><td>52,000</td><td>0.42</td><td>0.28</td><td>0.12</td><td>4.2</td><td>$180K</td><td>19,200</td><td>6.0%</td></tr>
+                      <tr><td>2025-02</td><td>47,000</td><td>335,000</td><td>55,000</td><td>0.43</td><td>0.29</td><td>0.12</td><td>4.5</td><td>$192K</td><td>20,100</td><td>6.0%</td></tr>
+                      <tr><td>2025-03</td><td>44,000</td><td>330,000</td><td>48,000</td><td>0.40</td><td>0.25</td><td>0.10</td><td>3.8</td><td>$185K</td><td>19,800</td><td>6.0%</td></tr>
+                      <tr><td>2025-04</td><td>42,000</td><td>310,000</td><td>41,000</td><td>0.38</td><td>0.23</td><td>0.09</td><td>3.5</td><td>$175K</td><td>18,600</td><td>6.0%</td></tr>
+                      <tr><td>2025-05</td><td>43,000</td><td>315,000</td><td>44,000</td><td>0.39</td><td>0.24</td><td>0.10</td><td>3.7</td><td>$178K</td><td>18,900</td><td>6.0%</td></tr>
+                      <tr><td>2025-06</td><td>48,000</td><td>345,000</td><td>58,000</td><td>0.44</td><td>0.30</td><td>0.13</td><td>4.8</td><td>$205K</td><td>21,500</td><td>6.2%</td></tr>
+                      <tr><td>2025-07</td><td>52,000</td><td>370,000</td><td>65,000</td><td>0.46</td><td>0.32</td><td>0.14</td><td>5.2</td><td>$228K</td><td>23,700</td><td>6.4%</td></tr>
+                      <tr><td>2025-08</td><td>54,000</td><td>380,000</td><td>62,000</td><td>0.47</td><td>0.33</td><td>0.15</td><td>5.5</td><td>$245K</td><td>25,100</td><td>6.6%</td></tr>
+                      <tr><td>2025-09</td><td>51,000</td><td>365,000</td><td>53,000</td><td>0.45</td><td>0.31</td><td>0.14</td><td>5.0</td><td>$235K</td><td>24,200</td><td>6.6%</td></tr>
+                      <tr><td>2025-10</td><td>49,000</td><td>355,000</td><td>50,000</td><td>0.44</td><td>0.30</td><td>0.13</td><td>4.7</td><td>$225K</td><td>23,400</td><td>6.6%</td></tr>
+                      <tr><td>2025-11</td><td>53,000</td><td>375,000</td><td>57,000</td><td>0.46</td><td>0.33</td><td>0.15</td><td>5.3</td><td>$250K</td><td>25,500</td><td>6.8%</td></tr>
+                      <tr><td>2025-12</td><td>56,000</td><td>390,000</td><td>60,000</td><td>0.48</td><td>0.35</td><td>0.16</td><td>5.6</td><td>$268K</td><td>27,300</td><td>7.0%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p class="step-label">Шаг 1: Загрузка и обзор данных</p>
+                <p>Промпт:</p>
+                <pre><code>Я загрузила CSV-файл с ежемесячными метриками приложения для изучения языков
+за 2025 год. Покажи:
+1. Summary статистику по всем числовым колонкам
+2. Есть ли пропуски в данных
+3. Общий тренд: растём или падаем?</code></pre>
+
+                <p>Ответ AI:</p>
+
+                <p><strong>Обзор данных (n=12 месяцев)</strong></p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Метрика</th><th>Min</th><th>Max</th><th>Mean</th><th>Медиана</th><th>Trend</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>DAU</td><td>42,000</td><td>56,000</td><td>48,667</td><td>48,500</td><td>Рост (+24% YoY)</td></tr>
+                      <tr><td>MAU</td><td>310,000</td><td>390,000</td><td>349,167</td><td>350,000</td><td>Рост (+22%)</td></tr>
+                      <tr><td>New users</td><td>41,000</td><td>65,000</td><td>53,750</td><td>54,500</td><td>Нестабильно</td></tr>
+                      <tr><td>Retention D1</td><td>0.38</td><td>0.48</td><td>0.435</td><td>0.44</td><td>Рост (+14%)</td></tr>
+                      <tr><td>Retention D7</td><td>0.23</td><td>0.35</td><td>0.294</td><td>0.30</td><td>Рост (+25%)</td></tr>
+                      <tr><td>Retention D30</td><td>0.09</td><td>0.16</td><td>0.128</td><td>0.13</td><td>Рост (+33%)</td></tr>
+                      <tr><td>Lessons/user</td><td>3.5</td><td>5.6</td><td>4.65</td><td>4.75</td><td>Рост (+33%)</td></tr>
+                      <tr><td>Revenue</td><td>$175K</td><td>$268K</td><td>$213.8K</td><td>$215K</td><td>Рост (+49%)</td></tr>
+                      <tr><td>Paid conversion</td><td>6.0%</td><td>7.0%</td><td>6.4%</td><td>6.4%</td><td>Рост (+17%)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Пропусков в данных нет. Все 12 месяцев полные.</p>
+                <p><strong>Общий вердикт:</strong> Продукт на траектории роста. Все ключевые метрики улучшаются, особенно revenue (+49%), retention D30 (+33%) и lessons/user (+33%). Это говорит о том, что продукт становится "залипательнее" -- пользователи проходят больше уроков и остаются дольше.</p>
+
+                <hr>
+
+                <p class="step-label">Шаг 2: Анализ трендов</p>
+                <p>Промпт:</p>
+                <pre><code>Построй графики:
+1. DAU и MAU по месяцам (две линии на одном графике, двойная ось Y)
+2. Retention D1, D7, D30 по месяцам (три линии)
+3. Revenue и paid_conversion_rate (двойная ось Y)
+
+Для каждого графика добавь линию тренда и отметь аномалии.</code></pre>
+
+                <p>Ответ AI:</p>
+                <p><em>[AI генерирует три графика с описаниями]</em></p>
+
+                <p><strong>График 1: DAU &amp; MAU</strong></p>
+                <ul>
+                  <li>Оба показателя демонстрируют U-образную кривую: рост в Q1, падение в марте-апреле, сильный рост в Q2-Q3, стабилизация в Q4 с новым ростом в ноябре-декабре.</li>
+                  <li><strong>Аномалия:</strong> Март-апрель -- заметное падение. DAU упал с 47K до 42K (-11%), MAU с 335K до 310K (-7%). Гипотеза: сезонность (конец "новогодних обещаний") или последствия неудачного обновления.</li>
+                  <li><strong>Позитив:</strong> Стабильный рост DAU/MAU ratio (stickiness) с 14.1% в январе до 14.4% в декабре -- пользователи становятся более вовлечёнными.</li>
+                </ul>
+
+                <p><strong>График 2: Retention</strong></p>
+                <ul>
+                  <li>Все три кривые retention следуют одинаковому паттерну, что говорит о системном улучшении.</li>
+                  <li><strong>Аномалия:</strong> Резкое падение retention D7 в марте-апреле (с 29% до 23%, -21%). Это не может быть объяснено только сезонностью -- слишком резко. Рекомендую проверить: был ли в этот период баг-фикс, редизайн, или изменение онбординга.</li>
+                  <li><strong>Позитив:</strong> С июня retention стабильно выше baseline. D30 удвоился (9% --&gt; 16%) -- это exceptional improvement.</li>
+                </ul>
+
+                <p><strong>График 3: Revenue &amp; Conversion</strong></p>
+                <ul>
+                  <li>Revenue растёт быстрее MAU -- значит, растёт ARPU.</li>
+                  <li>Paid conversion rate постепенно увеличивается (6.0% --&gt; 7.0%), что говорит об улучшении ценностного предложения или paywall-стратегии.</li>
+                  <li><strong>Инсайт:</strong> Скачок revenue в июне (+15% MoM) совпадает со скачком DAU. Если это маркетинговая акция -- она отлично сработала не только на привлечение, но и на монетизацию.</li>
+                </ul>
+
+                <hr>
+
+                <p class="step-label">Шаг 3: Поиск аномалий и корреляций</p>
+                <p>Промпт:</p>
+                <pre><code>Проведи корреляционный анализ между всеми метриками. Покажи тепловую карту.
+Какие метрики сильнее всего коррелируют? Есть ли неожиданные связи?
+
+Также: найди все аномалии в данных и предложи гипотезы для объяснения.</code></pre>
+
+                <p>Ответ AI:</p>
+
+                <p><strong>Корреляционная матрица (ключевые пары)</strong></p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Пара метрик</th><th>Корреляция</th><th>Интерпретация</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>lessons_completed &lt;-&gt; retention_d30</td><td>0.98</td><td>Очень сильная. Чем больше уроков -- тем выше retention (или наоборот)</td></tr>
+                      <tr><td>retention_d7 &lt;-&gt; revenue</td><td>0.96</td><td>Сильная. D7 retention -- ведущий индикатор revenue</td></tr>
+                      <tr><td>new_users &lt;-&gt; dau</td><td>0.89</td><td>Сильная. Рост привлечения транслируется в DAU</td></tr>
+                      <tr><td>paid_conversion &lt;-&gt; lessons_completed</td><td>0.93</td><td>Сильная. Пользователи, проходящие больше уроков, чаще покупают подписку</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p><strong>Неожиданные находки:</strong></p>
+                <ul>
+                  <li>lessons_completed коррелирует практически со всеми метриками. Это потенциальная North Star proxy -- если мы увеличиваем количество уроков на пользователя, всё остальное растёт.</li>
+                </ul>
+
+                <p><strong>Аномалии:</strong></p>
+                <ol>
+                  <li><strong>Март-апрель 2025:</strong> Падение по всем метрикам. Гипотезы:
+                    <ul>
+                      <li>Сезонность (конец "New Year resolution" эффекта)</li>
+                      <li>Баг или неудачное обновление (проверить release notes)</li>
+                      <li>Агрессивная кампания конкурента (Duolingo Super Bowl ad?)</li>
+                    </ul>
+                  </li>
+                  <li><strong>Июнь 2025:</strong> Резкий рост. Гипотезы:
+                    <ul>
+                      <li>Летние каникулы (пользователи готовятся к путешествиям)</li>
+                      <li>Маркетинговая кампания</li>
+                      <li>Виральный контент / PR</li>
+                    </ul>
+                  </li>
+                  <li><strong>Ноябрь-декабрь 2025:</strong> Ускорение роста при снижении new_users. Это значит, что рост идёт за счёт retention, а не привлечения -- самый здоровый тип роста.</li>
+                </ol>
+
+                <hr>
+
+                <p class="step-label">Шаг 4: Формулировка инсайтов для руководства</p>
+                <p>Промпт:</p>
+                <pre><code>На основе всего анализа подготовь 3 слайда для руководства:
+
+Слайд 1: "Как мы выросли в 2025" (ключевые цифры, тренд)
+Слайд 2: "Что движет нашим ростом" (инсайты из корреляций)
+Слайд 3: "Куда фокусироваться в 2026" (рекомендации)
+
+Для каждого слайда: заголовок, 3-4 буллета, одна ключевая цифра.</code></pre>
+
+                <p>Ответ AI:</p>
+
+                <p><strong>Слайд 1: "Babel 2025: Год прорыва"</strong></p>
+                <p>Ключевая цифра: <strong>+49% рост выручки YoY</strong></p>
+                <ul>
+                  <li>DAU вырос с 45K до 56K (+24%), MAU -- с 320K до 390K (+22%)</li>
+                  <li>Retention D30 удвоился: с 9% до 16% -- пользователи остаются значительно дольше</li>
+                  <li>Paid conversion выросла с 6.0% до 7.0% -- каждый 14-й пользователь платит</li>
+                  <li>Март-апрель были сложными (сезонное падение), но мы восстановились и превысили baseline</li>
+                </ul>
+
+                <p><strong>Слайд 2: "Lessons completed -- наш рычаг роста"</strong></p>
+                <p>Ключевая цифра: <strong>r=0.98</strong> -- корреляция между количеством уроков и retention D30</p>
+                <ul>
+                  <li>Пользователи, проходящие 5+ уроков в месяц, конвертируются в платных в 2 раза чаще</li>
+                  <li>Lessons/user вырос с 3.5 до 5.6 (+60%) -- это двигатель всех остальных метрик</li>
+                  <li>Ноябрь-декабрь показали "органический" рост: retention растёт быстрее привлечения</li>
+                  <li>Рост revenue опережает рост MAU -- значит, мы монетизируем лучше, а не просто растём в базе</li>
+                </ul>
+
+                <p><strong>Слайд 3: "Фокус 2026: Больше уроков -- больше денег"</strong></p>
+                <p>Ключевая цифра: <strong>Цель -- 7 уроков/пользователь/месяц</strong> (сейчас 5.6)</p>
+                <ul>
+                  <li>Приоритет 1: Увеличить engagement (уроки/user). Это наш рычаг для retention, конверсии и revenue</li>
+                  <li>Приоритет 2: Исследовать и устранить причину мартовского падения. Если это сезонность -- подготовить "весенний engagement playbook"</li>
+                  <li>Приоритет 3: Масштабировать то, что сработало в июне (определить драйвер скачка и повторить)</li>
+                  <li>Приоритет 4: Растить paid conversion с 7% до 9% через улучшение paywall и ценностного предложения premium</li>
+                </ul>
+
+                <hr>
+                <p>Обрати внимание: весь этот анализ -- от загрузки CSV до слайдов для руководства -- занял 4 промпта и ~20 минут. Без Code Interpreter это потребовало бы часы работы аналитика в SQL + Tableau/Looker + Google Slides.</p>
+                </div>
+            </section>
+
+            <!-- Section: Твоё задание -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary-container"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Твоё задание</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">ASSIGNMENT</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-primary-container/30">
+                    <p><strong>Возьми любые метрики из рабочего дашборда (или используй sample-данные ниже) и проведи полный аналитический цикл.</strong></p>
+
+                <h4>Что нужно сделать</h4>
+                <ol>
+                  <li>Загрузи данные в ChatGPT Code Interpreter (или опиши их Claude)</li>
+                  <li>Попроси AI:
+                    <ul>
+                      <li>Построить график retention по когортам (или по месяцам)</li>
+                      <li>Найти аномалии в данных (резкие падения или всплески)</li>
+                      <li>Предложить гипотезы для объяснения падений/ростов ключевых метрик</li>
+                    </ul>
+                  </li>
+                  <li>Подготовь 3 слайда с инсайтами (заголовок + 3-4 буллета + ключевая цифра)</li>
+                  <li>Для каждого инсайта укажи: "доверяю AI" или "нужно проверить"</li>
+                </ol>
+
+                <h4>Sample-данные (скопируй, если нет рабочих данных)</h4>
+                <pre class="data-block"><code>month,dau,mau,new_users,retention_d1,retention_d7,retention_d30,lessons_completed,revenue_usd,paid_users,paid_conversion_rate
+2025-01,45000,320000,52000,0.42,0.28,0.12,4.2,180000,19200,0.060
+2025-02,47000,335000,55000,0.43,0.29,0.12,4.5,192000,20100,0.060
+2025-03,44000,330000,48000,0.40,0.25,0.10,3.8,185000,19800,0.060
+2025-04,42000,310000,41000,0.38,0.23,0.09,3.5,175000,18600,0.060
+2025-05,43000,315000,44000,0.39,0.24,0.10,3.7,178000,18900,0.060
+2025-06,48000,345000,58000,0.44,0.30,0.13,4.8,205000,21500,0.062
+2025-07,52000,370000,65000,0.46,0.32,0.14,5.2,228000,23700,0.064
+2025-08,54000,380000,62000,0.47,0.33,0.15,5.5,245000,25100,0.066
+2025-09,51000,365000,53000,0.45,0.31,0.14,5.0,235000,24200,0.066
+2025-10,49000,355000,50000,0.44,0.30,0.13,4.7,225000,23400,0.066
+2025-11,53000,375000,57000,0.46,0.33,0.15,5.3,250000,25500,0.068
+2025-12,56000,390000,60000,0.48,0.35,0.16,5.6,268000,27300,0.070</code></pre>
+
+                <h4>Примеры промптов для анализа</h4>
+                <ul>
+                  <li>"Покажи, как менялся stickiness (DAU/MAU) по месяцам. Становимся ли мы привычкой?"</li>
+                  <li>"Какой месяц был лучшим по соотношению new_users к затраченному revenue? (efficiency)"</li>
+                  <li>"Если тренд retention D7 сохранится, какой retention D7 мы увидим через 6 месяцев?"</li>
+                  <li>"Построй scatter plot: lessons_completed vs. paid_conversion_rate. Есть ли точка перегиба?"</li>
+                </ul>
+
+                <h4>Чек-лист для самопроверки</h4>
+                <ul class="checklist">
+                  <li><label><input type="checkbox"> Данные загружены и AI показал summary-статистику</label></li>
+                  <li><label><input type="checkbox"> Построен хотя бы один график с трендами</label></li>
+                  <li><label><input type="checkbox"> Найдена хотя бы одна аномалия и предложена гипотеза</label></li>
+                  <li><label><input type="checkbox"> Проведён корреляционный анализ (хотя бы 2-3 пары метрик)</label></li>
+                  <li><label><input type="checkbox"> Подготовлены 3 слайда с инсайтами для руководства</label></li>
+                  <li><label><input type="checkbox"> Каждый инсайт помечен уровнем доверия ("проверено" / "гипотеза" / "нужна верификация")</label></li>
+                  <li><label><input type="checkbox"> Ты критически оценила выводы AI (не просто скопировала)</label></li>
+                  <li><label><input type="checkbox"> Цифры на графиках проверены на здравый смысл (нет явных ошибок)</label></li>
+                </ul>
+                </div>
+            </section>
+
+            <!-- Completion checkbox -->
+            <div class="mt-12 mb-8">
+                <label class="completion-checkbox">
+                    <input type="checkbox" class="module-checkbox" data-module="4">
+                    <span>Задание выполнено</span>
+                </label>
+            </div>
+
+            <!-- Prev / Next Navigation -->
+            <nav class="flex items-center justify-between py-8 border-t border-outline-variant/15">
+                <a href="/module/3" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors"><span class="material-symbols-outlined text-base">chevron_left</span><span>Предыдущий модуль</span></a>
+                <a href="/module/5" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors ml-auto"><span>Следующий модуль</span><span class="material-symbols-outlined text-base">chevron_right</span></a>
+            </nav>
+        </article>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-12 px-6 md:px-8 bg-background border-t border-on-surface/10">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30">
+            AI.PM_LABS 2026
+        </div>
+        <div class="flex gap-8">
+            <a class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30 hover:text-on-surface transition-colors" href="/">Модули</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Dot-matrix decorative strip -->
+<div class="h-6 w-full dot-matrix opacity-5 text-primary"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

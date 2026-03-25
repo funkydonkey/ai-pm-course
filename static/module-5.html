@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html class="dark" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Модуль 5: Прототипирование с AI — AI.PM_LABS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-primary": "#690100",
+                "on-secondary": "#2f3131",
+                "primary-fixed-dim": "#ffb4a8",
+                "surface-container-high": "#2a2a2a",
+                "on-secondary-fixed-variant": "#454747",
+                "surface-bright": "#393939",
+                "secondary-fixed": "#e3e2e2",
+                "inverse-surface": "#e2e2e2",
+                "secondary-container": "#454747",
+                "on-primary-container": "#5c0000",
+                "error-container": "#93000a",
+                "surface-tint": "#ffb4a8",
+                "primary-container": "#ff5540",
+                "secondary-fixed-dim": "#c6c6c6",
+                "on-tertiary": "#2d3133",
+                "inverse-on-surface": "#303030",
+                "on-tertiary-fixed-variant": "#444749",
+                "surface-container-low": "#1b1b1b",
+                "on-primary-fixed-variant": "#930100",
+                "background": "#131313",
+                "on-tertiary-fixed": "#191c1e",
+                "surface-container-lowest": "#0e0e0e",
+                "outline": "#b18780",
+                "surface-dim": "#131313",
+                "error": "#ffb4ab",
+                "on-surface-variant": "#ebbbb4",
+                "inverse-primary": "#c00100",
+                "primary-fixed": "#ffdad4",
+                "on-primary-fixed": "#410000",
+                "primary": "#ffb4a8",
+                "on-secondary-container": "#b5b5b5",
+                "secondary": "#c6c6c6",
+                "on-secondary-fixed": "#1a1c1c",
+                "surface-container": "#1f1f1f",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "on-error-container": "#ffdad6",
+                "tertiary-fixed": "#e0e3e5",
+                "on-surface": "#e2e2e2",
+                "surface-container-highest": "#353535",
+                "surface-variant": "#353535",
+                "tertiary": "#c4c7c9",
+                "tertiary-container": "#8e9193",
+                "on-background": "#e2e2e2",
+                "on-error": "#690005",
+                "outline-variant": "#603e39",
+                "on-tertiary-container": "#272a2c",
+                "surface": "#131313"
+            },
+            fontFamily: {
+                "headline": ["Space Grotesk", "Inter", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Space Grotesk", "Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+    },
+}
+</script>
+<style>
+.dot-matrix {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+.glass-panel {
+    backdrop-filter: blur(20px);
+    background-color: rgba(53, 53, 53, 0.6);
+}
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+}
+
+/* Content prose styles */
+.module-prose p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose h3 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+.module-prose h4 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 1.75rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+}
+.module-prose strong {
+    color: #e2e2e2;
+    font-weight: 600;
+}
+.module-prose em {
+    color: rgba(226, 226, 226, 0.7);
+}
+.module-prose a {
+    color: #ffb4a8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.module-prose a:hover {
+    color: #ffdad4;
+}
+.module-prose blockquote {
+    border-left: 3px solid #ffb4a8;
+    padding: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+    background: rgba(31, 31, 31, 0.8);
+    border-radius: 0 0.125rem 0.125rem 0;
+}
+.module-prose blockquote p {
+    margin-bottom: 0.5rem;
+    color: rgba(226, 226, 226, 0.7);
+    font-style: italic;
+}
+.module-prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+.module-prose pre {
+    background: #0e0e0e;
+    border: 1px solid rgba(96, 62, 57, 0.3);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.module-prose pre code {
+    color: rgba(226, 226, 226, 0.75);
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+}
+.module-prose code {
+    background: rgba(31, 31, 31, 0.8);
+    color: #ffb4a8;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.125rem;
+    font-size: 0.875em;
+    border: 1px solid rgba(96, 62, 57, 0.2);
+}
+.module-prose ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+}
+.module-prose ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    width: 6px;
+    height: 6px;
+    background: #ffb4a8;
+    border-radius: 1px;
+}
+.module-prose ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+    counter-reset: ol-counter;
+}
+.module-prose ol > li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+    counter-increment: ol-counter;
+}
+.module-prose ol > li::before {
+    content: counter(ol-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffb4a8;
+    background: rgba(255, 85, 64, 0.12);
+    width: 1.4rem;
+    height: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.125rem;
+}
+/* Nested lists */
+.module-prose ul ul,
+.module-prose ol ul,
+.module-prose ul ol,
+.module-prose ol ol {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+.module-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+}
+.module-prose thead th {
+    font-family: "Inter", sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(226, 226, 226, 0.6);
+    background: #1b1b1b;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.3);
+    font-weight: 600;
+}
+.module-prose tbody td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.12);
+    color: rgba(226, 226, 226, 0.75);
+    vertical-align: top;
+}
+.module-prose tbody tr:hover {
+    background: rgba(42, 42, 42, 0.4);
+}
+.module-prose hr {
+    border: none;
+    height: 1px;
+    background: rgba(96, 62, 57, 0.25);
+    margin: 2rem 0;
+}
+.module-prose .note,
+.module-prose .data-block {
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin: 1rem 0;
+}
+.module-prose .step-label {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: #ffb4a8;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.module-prose .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+/* Checklist items */
+.module-prose .checklist {
+    list-style: none;
+    padding-left: 0;
+}
+.module-prose .checklist li {
+    padding-left: 0;
+    margin-bottom: 0.4rem;
+}
+.module-prose .checklist li::before {
+    display: none;
+}
+.module-prose .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: rgba(226, 226, 226, 0.75);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.module-prose .checklist input[type="checkbox"] {
+    margin-top: 0.3rem;
+    accent-color: #ffb4a8;
+    flex-shrink: 0;
+}
+
+/* Module completion checkbox */
+.completion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+.completion-checkbox:hover {
+    border-color: rgba(255, 180, 168, 0.3);
+    background: rgba(42, 42, 42, 0.5);
+}
+.completion-checkbox input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: #ffb4a8;
+    cursor: pointer;
+}
+.completion-checkbox span {
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(226, 226, 226, 0.7);
+}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-8 h-16">
+    <a href="/" class="font-headline text-xl font-bold text-on-surface tracking-tighter hover:text-primary transition-colors">AI.PM_LABS</a>
+    <a class="font-body uppercase tracking-[0.05em] text-sm text-on-surface/60 hover:text-primary transition-colors duration-300 flex items-center space-x-1" href="/"><span class="material-symbols-outlined text-base">arrow_back</span><span>Все модули</span></a>
+</nav>
+
+<!-- Main Content -->
+<main class="pt-20 pb-16 min-h-screen">
+    <div class="max-w-4xl mx-auto px-6 md:px-8">
+
+        <!-- Back link -->
+        <a href="/" class="inline-flex items-center space-x-2 text-on-surface/50 hover:text-primary transition-colors mb-8 group">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            <span class="font-body text-xs tracking-[0.1em] uppercase">Назад к модулям</span>
+        </a>
+
+        <!-- Module Header -->
+        <header class="mb-12">
+            <!-- Phase label -->
+            <div class="flex items-center space-x-4 mb-4">
+                <span class="font-headline text-[0.6875rem] text-primary tracking-[0.3em] uppercase opacity-80">MODULE_05</span>
+                <div class="h-[1px] w-12 bg-outline-variant/30"></div>
+                <span class="font-body text-[0.6875rem] text-on-surface/40 tracking-[0.3em] uppercase">Средний</span>
+            </div>
+            <!-- Title -->
+            <h1 class="font-body text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter text-on-surface mb-6">Прототипирование с AI</h1>
+            <!-- Meta badges -->
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-yellow-400">
+                    <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+                    <span>Средний</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-headline text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">brush</span>
+                    <span>Claude Code</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">schedule</span>
+                    <span>30 мин</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <article class="module-page">
+
+            <!-- Section: Теория -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Теория</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">THEORY</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p>До этого момента ты работала с Claude в режиме чата -- писала промпты, получала текст. Claude Code -- это совсем другой инструмент. Это CLI-приложение (программа, которая работает в терминале), которое умеет не просто писать текст, а <strong>создавать, редактировать и запускать файлы</strong> прямо на твоём компьютере. Ты описываешь, что хочешь получить, а Claude Code создаёт реальные файлы -- HTML-страницы, скрипты, конфигурации.</p>
+
+                <p>Почему это важно для продакта? Потому что теперь ты можешь создавать <strong>функциональные прототипы</strong> без дизайнера и разработчика. Не макеты в Figma, а реальные кликабельные страницы, которые открываются в браузере. Это значит, что на утреннем стендапе ты можешь показать команде не вайрфрейм, а работающий экран.</p>
+
+                <p>Рабочий процесс выглядит так: ты запускаешь Claude Code в терминале, описываешь словами, что хочешь увидеть -- и он создаёт файлы. Ты открываешь HTML-файл в браузере и видишь результат. Не нравится? Говоришь: "сделай кнопку крупнее", "добавь тёмную тему", "перестрой лейаут в две колонки" -- и Claude Code вносит изменения в те же файлы. Итерации занимают секунды.</p>
+
+                <p>Когда прототипирование через AI имеет смысл, а когда лучше Figma? AI-прототипы идеальны для проверки идеи, для демонстрации концепции команде или стейкхолдерам, для внутренних инструментов. Figma лучше, когда нужен pixel-perfect дизайн с дизайн-системой, передача макетов в разработку с точными спецификациями, работа над визуальным стилем бренда.</p>
+
+                <p>Важно понимать ограничения: то, что создаёт Claude Code -- это прототипы, не продакшн-код. Их не нужно отдавать разработчикам как финальное решение. Но как инструмент для проверки гипотез и коммуникации идей -- это суперсила.</p>
+
+                <p>Магия итераций в том, что тебе не нужно знать HTML или CSS. Ты общаешься с Claude Code на обычном языке: "добавь анимацию при нажатии на кнопку", "сделай так, чтобы карточки были с закруглёнными углами", "поменяй фон на градиент от фиолетового к синему". Claude Code понимает контекст предыдущих изменений и вносит правки точечно, не ломая то, что уже работает.</p>
+              
+<h4>Экосистема современных инструментов прототипирования</h4>
+
+<p>С 2025 года мир AI-инструментов для прототипирования взорвался. Всё началось с термина <strong>«вайб-кодинг»</strong> (vibe coding), который придумал Андрей Карпати — один из основателей OpenAI — в феврале 2025 года. Идея проста: ты описываешь, что хочешь, естественным языком, а AI создаёт это за тебя. Ты не пишешь код — ты <em>направляешь</em> процесс. Карпати описал это так: «Полностью отдаёшься вайбу, забываешь, что код существует».</p>
+
+<p>И это не просто модное слово — Collins Dictionary назвал «vibe coding» словом 2025 года, а 63% пользователей вайб-кодинга — это люди <em>без технического бэкграунда</em>. Как ты — продакт-менеджер.</p>
+
+<p>Вот инструменты, которые тебе нужно знать:</p>
+
+<ul>
+  <li><strong><a href="https://stitch.withgoogle.com">Stitch</a></strong> (от Google) — AI-инструмент для визуального дизайна. Ты описываешь экран текстом или голосом, и Stitch генерирует красивый макет. Главная суперсила: экспорт <code>Design.md</code> — файла, который можно скормить Claude Code для превращения макета в рабочий код.</li>
+  <li><strong><a href="https://lovable.dev">Lovable</a></strong> — лучший инструмент для не-разработчиков. Описываешь приложение на естественном языке — получаешь полностью работающее веб-приложение. Оценка компании — $6.6 млрд, что говорит о серьёзности этого тренда.</li>
+  <li><strong><a href="https://v0.dev">v0.dev</a></strong> (от Vercel) — генерирует React-компоненты и веб-интерфейсы из текстового описания. Идеален для отдельных экранов и UI-компонентов.</li>
+  <li><strong><a href="https://bolt.new">Bolt.new</a></strong> — open-source AI-билдер приложений. Прозрачный, расширяемый, хорош для тех, кто хочет понимать, что происходит «под капотом».</li>
+  <li><strong>Claude Code</strong> — твой уже знакомый инструмент. Лучше всего подходит, когда нужен полный контроль над результатом и возможность итерировать на уровне отдельных файлов.</li>
+</ul>
+
+<h4>Когда что использовать</h4>
+
+<ul>
+  <li><strong>Stitch</strong> — когда нужен красивый визуальный макет за 2 минуты, чтобы показать идею команде</li>
+  <li><strong>Stitch + Claude Code</strong> — когда нужен работающий прототип с конкретным дизайном (рабочий процесс ниже)</li>
+  <li><strong>Lovable</strong> — когда нужно полноценное приложение целиком, и ты не хочешь разбираться с терминалом</li>
+  <li><strong>v0.dev</strong> — когда нужен один конкретный экран или компонент интерфейса</li>
+  <li><strong>Claude Code</strong> — когда нужна максимальная гибкость и контроль, итеративная работа над деталями</li>
+</ul>
+
+<h4>Рабочий процесс: Stitch → Design.md → Claude Code</h4>
+
+<p>Это самый мощный workflow для продакт-менеджера, который хочет создавать прототипы быстро и с хорошим дизайном:</p>
+
+<ol>
+  <li><strong>Дизайн в Stitch</strong> — заходишь на <a href="https://stitch.withgoogle.com">stitch.withgoogle.com</a>, описываешь экран текстом (или даже голосом). Stitch генерирует визуальный макет.</li>
+  <li><strong>Экспорт Design.md</strong> — Stitch экспортирует структурированное описание дизайна в формате Markdown. Этот файл содержит всё: layout, цвета, компоненты, иерархию элементов.</li>
+  <li><strong>Передача в Claude Code</strong> — открываешь Claude Code, вставляешь содержимое Design.md и просишь: «Создай рабочую HTML-страницу по этому дизайну». Claude Code создаёт точную реализацию.</li>
+  <li><strong>Итерации</strong> — дальше итерируешь через Claude Code: «добавь анимации», «сделай адаптивным», «добавь интерактивные элементы».</li>
+</ol>
+
+<p>Результат: за 15-20 минут ты получаешь рабочий прототип с дизайном уровня, который раньше требовал дизайнера и верстальщика.</p>
+                </div>
+            </section>
+
+            <!-- Section: Пример -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Пример</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">EXAMPLE</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p>Давай создадим прототип экрана "Ежедневный вызов" -- ту самую фичу, которая мотивирует пользователей возвращаться в приложение каждый день.</p>
+
+                <p class="step-label">Шаг 1: Описываем концепцию</p>
+                <p>Открываем терминал, переходим в нужную папку и запускаем Claude Code. Пишем первый запрос:</p>
+                <blockquote>
+                  <p>"Создай HTML-страницу с дизайном мобильного экрана "Ежедневный вызов" для приложения изучения языков. Экран должен содержать: заголовок "Вызов дня", задание -- перевести фразу с русского на испанский, поле для ввода ответа, кнопку "Проверить", таймер обратного отсчёта, и индикатор серии (streak) -- сколько дней подряд пользователь выполняет вызов. Дизайн должен быть мобильным, современным, в стиле Duolingo -- яркие цвета, закруглённые элементы, дружелюбный."</p>
+                </blockquote>
+                <p>Claude Code начинает работать. Он создаёт файл -- например, <code>daily_challenge.html</code> -- и пишет туда весь код. В терминале ты видишь, какие файлы он создаёт, и краткое описание того, что было сделано.</p>
+
+                <p class="step-label">Шаг 2: Смотрим результат</p>
+                <p>Claude Code скажет что-то вроде: "Я создал файл daily_challenge.html. Открой его в браузере, чтобы увидеть результат." Ты можешь просто дважды кликнуть на файл, или написать в Claude Code:</p>
+                <blockquote>
+                  <p>"Открой этот файл в браузере"</p>
+                </blockquote>
+                <p>И он выполнит команду, которая откроет страницу. Ты видишь мобильный экран с заголовком, фразой для перевода, полем ввода, таймером и счётчиком серии. Выглядит неплохо, но хочется лучше.</p>
+
+                <p class="step-label">Шаг 3: Итерируем</p>
+                <p>Первая итерация -- добавляем жизни:</p>
+                <blockquote>
+                  <p>"Добавь в верхнюю часть экрана три сердечка -- это "жизни". При неправильном ответе одно сердечко должно исчезать с анимацией. Также добавь анимацию конфетти при правильном ответе."</p>
+                </blockquote>
+                <p>Claude Code обновляет файл. Обновляешь страницу в браузере -- появились сердечки, при клике на "Проверить" вылетает конфетти.</p>
+
+                <p>Вторая итерация -- меняем визуал:</p>
+                <blockquote>
+                  <p>"Измени цветовую схему: фон -- тёмно-синий градиент, карточка задания -- белая с тенью, кнопка -- ярко-зелёная с эффектом нажатия. Добавь иконку флага Испании рядом с заголовком."</p>
+                </blockquote>
+
+                <p>Третья итерация -- добавляем контент:</p>
+                <blockquote>
+                  <p>"Добавь под основным заданием секцию "Подсказка" -- при клике раскрывается текст с грамматическим правилом. Также добавь прогресс-бар вверху, который показывает 3/5 -- третий вызов из пяти на сегодня."</p>
+                </blockquote>
+
+                <p class="step-label">Шаг 4: Результат</p>
+                <p>За 15 минут ты получила полноценный кликабельный прототип экрана, который можно показать на встрече. Он не идеален с точки зрения пиксельного дизайна, но он <strong>наглядно демонстрирует идею</strong>, работает интерактивно и создаёт вау-эффект у стейкхолдеров. Можно скинуть файл коллегам, и они откроют его в любом браузере -- никаких установок не нужно.</p>
+              
+<h4>Пример: создаём экран «Лидерборд» через Stitch + Claude Code</h4>
+
+<p>Давай создадим экран таблицы лидеров — мотивационную фичу, которая показывает, как пользователь выступает по сравнению с другими учениками.</p>
+
+<p><strong>Шаг 1: Дизайн в Stitch</strong></p>
+
+<p>Заходим на <a href="https://stitch.withgoogle.com">stitch.withgoogle.com</a> и пишем в текстовом поле:</p>
+
+<blockquote>
+«Мобильный экран "Leaderboard" для приложения изучения языков. Вверху — вкладки "Неделя / Месяц / Всё время". Ниже — список из 10 пользователей с аватарками, именами, XP-очками и позицией в рейтинге. Топ-3 выделены золотым, серебряным и бронзовым цветами. Текущий пользователь подсвечен синим, даже если он на 7-м месте. Внизу — кнопка "Пригласить друзей". Стиль яркий, геймифицированный, как в Duolingo.»
+</blockquote>
+
+<p>Stitch генерирует визуальный макет за секунды. Ты можешь подправить: «сделай аватарки круглыми», «добавь анимацию для первого места», «поменяй шрифт на более современный».</p>
+
+<p><strong>Шаг 2: Экспортируем Design.md</strong></p>
+
+<p>Когда макет тебе нравится, экспортируешь Design.md. Этот файл содержит структурированное описание всех элементов: где расположены, какого размера, какие цвета, какие отступы.</p>
+
+<p><strong>Шаг 3: Передаём в Claude Code</strong></p>
+
+<p>Открываем Claude Code и пишем:</p>
+
+<blockquote>
+«Вот Design.md из Stitch. Создай рабочую HTML-страницу, которая точно воспроизводит этот дизайн. Добавь реалистичные данные для 10 пользователей. Текущий пользователь — "Анна" на 7-м месте. Вкладки должны переключаться при клике. При наведении на строку пользователя — подсветка.»
+</blockquote>
+
+<p>Claude Code создаёт файл <code>leaderboard.html</code> с полным CSS и JavaScript. Открываешь в браузере — и видишь интерактивный экран, визуально совпадающий с макетом из Stitch.</p>
+
+<p><strong>Шаг 4: Итерируем</strong></p>
+
+<blockquote>
+«Добавь анимацию: когда пользователь поднимается в рейтинге, его строка плавно перемещается вверх с подсветкой. При клике на "Пригласить друзей" — модальное окно с QR-кодом и кнопкой "Скопировать ссылку".»
+</blockquote>
+
+<p><strong>Результат:</strong> профессионально выглядящий интерактивный прототип, созданный за 15 минут без единой строчки кода вручную. Такой прототип можно показать на user testing — реакция пользователей будет гораздо информативнее, чем на статичный макет.</p>
+                </div>
+            </section>
+
+            <!-- Section: Твоё задание -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary-container"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Твоё задание</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">ASSIGNMENT</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-primary-container/30">
+                    <p>Используя Claude Code, создай прототип одного из экранов:</p>
+                <ol>
+                  <li><strong>Экран достижений пользователя</strong> -- с прогресс-барами по навыкам (аудирование, чтение, письмо, говорение), бейджами за достижения и общим уровнем.</li>
+                  <li><strong>Экран выбора языка</strong> -- с флагами стран, краткими описаниями курсов, индикаторами сложности и кнопками "Начать обучение".</li>
+                  <li><strong>Экран результата урока</strong> -- с анимацией, статистикой (правильные/неправильные ответы, время), XP-поинтами и кнопкой "Поделиться результатом".</li>
+                </ol>
+                <p>Попроси Claude Code создать HTML+CSS, открой в браузере и сделай минимум 3 итерации улучшений. После каждой итерации запиши, что ты попросила изменить и как изменился результат.</p>
+                </div>
+            </section>
+
+            <!-- Completion checkbox -->
+            <div class="mt-12 mb-8">
+                <label class="completion-checkbox">
+                    <input type="checkbox" class="module-checkbox" data-module="5">
+                    <span>Задание выполнено</span>
+                </label>
+            </div>
+
+            <!-- Prev / Next Navigation -->
+            <nav class="flex items-center justify-between py-8 border-t border-outline-variant/15">
+                <a href="/module/4" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors"><span class="material-symbols-outlined text-base">chevron_left</span><span>Предыдущий модуль</span></a>
+                <a href="/module/6" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors ml-auto"><span>Следующий модуль</span><span class="material-symbols-outlined text-base">chevron_right</span></a>
+            </nav>
+        </article>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-12 px-6 md:px-8 bg-background border-t border-on-surface/10">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30">
+            AI.PM_LABS 2026
+        </div>
+        <div class="flex gap-8">
+            <a class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30 hover:text-on-surface transition-colors" href="/">Модули</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Dot-matrix decorative strip -->
+<div class="h-6 w-full dot-matrix opacity-5 text-primary"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

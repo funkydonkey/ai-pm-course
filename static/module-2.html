@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html class="dark" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Модуль 2: Исследование пользователей с AI — AI.PM_LABS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-primary": "#690100",
+                "on-secondary": "#2f3131",
+                "primary-fixed-dim": "#ffb4a8",
+                "surface-container-high": "#2a2a2a",
+                "on-secondary-fixed-variant": "#454747",
+                "surface-bright": "#393939",
+                "secondary-fixed": "#e3e2e2",
+                "inverse-surface": "#e2e2e2",
+                "secondary-container": "#454747",
+                "on-primary-container": "#5c0000",
+                "error-container": "#93000a",
+                "surface-tint": "#ffb4a8",
+                "primary-container": "#ff5540",
+                "secondary-fixed-dim": "#c6c6c6",
+                "on-tertiary": "#2d3133",
+                "inverse-on-surface": "#303030",
+                "on-tertiary-fixed-variant": "#444749",
+                "surface-container-low": "#1b1b1b",
+                "on-primary-fixed-variant": "#930100",
+                "background": "#131313",
+                "on-tertiary-fixed": "#191c1e",
+                "surface-container-lowest": "#0e0e0e",
+                "outline": "#b18780",
+                "surface-dim": "#131313",
+                "error": "#ffb4ab",
+                "on-surface-variant": "#ebbbb4",
+                "inverse-primary": "#c00100",
+                "primary-fixed": "#ffdad4",
+                "on-primary-fixed": "#410000",
+                "primary": "#ffb4a8",
+                "on-secondary-container": "#b5b5b5",
+                "secondary": "#c6c6c6",
+                "on-secondary-fixed": "#1a1c1c",
+                "surface-container": "#1f1f1f",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "on-error-container": "#ffdad6",
+                "tertiary-fixed": "#e0e3e5",
+                "on-surface": "#e2e2e2",
+                "surface-container-highest": "#353535",
+                "surface-variant": "#353535",
+                "tertiary": "#c4c7c9",
+                "tertiary-container": "#8e9193",
+                "on-background": "#e2e2e2",
+                "on-error": "#690005",
+                "outline-variant": "#603e39",
+                "on-tertiary-container": "#272a2c",
+                "surface": "#131313"
+            },
+            fontFamily: {
+                "headline": ["Space Grotesk", "Inter", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Space Grotesk", "Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+    },
+}
+</script>
+<style>
+.dot-matrix {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+.glass-panel {
+    backdrop-filter: blur(20px);
+    background-color: rgba(53, 53, 53, 0.6);
+}
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+}
+
+/* Content prose styles */
+.module-prose p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose h3 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+.module-prose h4 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 1.75rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+}
+.module-prose strong {
+    color: #e2e2e2;
+    font-weight: 600;
+}
+.module-prose em {
+    color: rgba(226, 226, 226, 0.7);
+}
+.module-prose a {
+    color: #ffb4a8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.module-prose a:hover {
+    color: #ffdad4;
+}
+.module-prose blockquote {
+    border-left: 3px solid #ffb4a8;
+    padding: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+    background: rgba(31, 31, 31, 0.8);
+    border-radius: 0 0.125rem 0.125rem 0;
+}
+.module-prose blockquote p {
+    margin-bottom: 0.5rem;
+    color: rgba(226, 226, 226, 0.7);
+    font-style: italic;
+}
+.module-prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+.module-prose pre {
+    background: #0e0e0e;
+    border: 1px solid rgba(96, 62, 57, 0.3);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.module-prose pre code {
+    color: rgba(226, 226, 226, 0.75);
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+}
+.module-prose code {
+    background: rgba(31, 31, 31, 0.8);
+    color: #ffb4a8;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.125rem;
+    font-size: 0.875em;
+    border: 1px solid rgba(96, 62, 57, 0.2);
+}
+.module-prose ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+}
+.module-prose ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    width: 6px;
+    height: 6px;
+    background: #ffb4a8;
+    border-radius: 1px;
+}
+.module-prose ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+    counter-reset: ol-counter;
+}
+.module-prose ol > li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+    counter-increment: ol-counter;
+}
+.module-prose ol > li::before {
+    content: counter(ol-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffb4a8;
+    background: rgba(255, 85, 64, 0.12);
+    width: 1.4rem;
+    height: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.125rem;
+}
+/* Nested lists */
+.module-prose ul ul,
+.module-prose ol ul,
+.module-prose ul ol,
+.module-prose ol ol {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+.module-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+}
+.module-prose thead th {
+    font-family: "Inter", sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(226, 226, 226, 0.6);
+    background: #1b1b1b;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.3);
+    font-weight: 600;
+}
+.module-prose tbody td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.12);
+    color: rgba(226, 226, 226, 0.75);
+    vertical-align: top;
+}
+.module-prose tbody tr:hover {
+    background: rgba(42, 42, 42, 0.4);
+}
+.module-prose hr {
+    border: none;
+    height: 1px;
+    background: rgba(96, 62, 57, 0.25);
+    margin: 2rem 0;
+}
+.module-prose .note,
+.module-prose .data-block {
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin: 1rem 0;
+}
+.module-prose .step-label {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: #ffb4a8;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.module-prose .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+/* Checklist items */
+.module-prose .checklist {
+    list-style: none;
+    padding-left: 0;
+}
+.module-prose .checklist li {
+    padding-left: 0;
+    margin-bottom: 0.4rem;
+}
+.module-prose .checklist li::before {
+    display: none;
+}
+.module-prose .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: rgba(226, 226, 226, 0.75);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.module-prose .checklist input[type="checkbox"] {
+    margin-top: 0.3rem;
+    accent-color: #ffb4a8;
+    flex-shrink: 0;
+}
+
+/* Module completion checkbox */
+.completion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+.completion-checkbox:hover {
+    border-color: rgba(255, 180, 168, 0.3);
+    background: rgba(42, 42, 42, 0.5);
+}
+.completion-checkbox input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: #ffb4a8;
+    cursor: pointer;
+}
+.completion-checkbox span {
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(226, 226, 226, 0.7);
+}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-8 h-16">
+    <a href="/" class="font-headline text-xl font-bold text-on-surface tracking-tighter hover:text-primary transition-colors">AI.PM_LABS</a>
+    <a class="font-body uppercase tracking-[0.05em] text-sm text-on-surface/60 hover:text-primary transition-colors duration-300 flex items-center space-x-1" href="/"><span class="material-symbols-outlined text-base">arrow_back</span><span>Все модули</span></a>
+</nav>
+
+<!-- Main Content -->
+<main class="pt-20 pb-16 min-h-screen">
+    <div class="max-w-4xl mx-auto px-6 md:px-8">
+
+        <!-- Back link -->
+        <a href="/" class="inline-flex items-center space-x-2 text-on-surface/50 hover:text-primary transition-colors mb-8 group">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            <span class="font-body text-xs tracking-[0.1em] uppercase">Назад к модулям</span>
+        </a>
+
+        <!-- Module Header -->
+        <header class="mb-12">
+            <!-- Phase label -->
+            <div class="flex items-center space-x-4 mb-4">
+                <span class="font-headline text-[0.6875rem] text-primary tracking-[0.3em] uppercase opacity-80">MODULE_02</span>
+                <div class="h-[1px] w-12 bg-outline-variant/30"></div>
+                <span class="font-body text-[0.6875rem] text-on-surface/40 tracking-[0.3em] uppercase">Начальный</span>
+            </div>
+            <!-- Title -->
+            <h1 class="font-body text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter text-on-surface mb-6">Исследование пользователей с AI</h1>
+            <!-- Meta badges -->
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-green-400">
+                    <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+                    <span>Начальный</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-headline text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">person_search</span>
+                    <span>ChatGPT / Claude</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">schedule</span>
+                    <span>30 мин</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <article class="module-page">
+
+            <!-- Section: Теория -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Теория</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">THEORY</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p>Представь: тебе нужно проанализировать 500 отзывов из App Store, чтобы понять, почему пользователи жалуются на новую фичу. Раньше это была неделя работы (или дорогой аутсорс). Сейчас -- 30 минут с AI. Но только если ты знаешь, как правильно организовать этот процесс.</p>
+
+                <h4>Как AI меняет исследование пользователей для PM</h4>
+                <p>AI не заменяет user research -- он делает его доступнее и быстрее. Вот что AI умеет делать хорошо:</p>
+                <ul>
+                  <li><strong>Анализ отзывов в масштабе.</strong> Загрузи 100-500 отзывов из App Store / Google Play, и AI выделит ключевые темы за минуты. Вручную ты бы потратила дни. Это особенно ценно для регулярного мониторинга -- можно делать еженедельно, а не раз в квартал.</li>
+                  <li><strong>Автоматическая кластеризация обратной связи.</strong> AI умеет группировать отзывы по темам без предварительной разметки. Просто попроси: "Сгруппируй эти отзывы по основным темам и посчитай, сколько отзывов в каждой группе". Ты получишь карту проблем с их относительной важностью.</li>
+                  <li><strong>Sentiment analysis без инструментов.</strong> Тебе не нужны специальные NLP-инструменты. AI прекрасно определяет тональность текста: позитивный, негативный, нейтральный, смешанный. Более того, он может уловить нюансы -- например, отличить "раздражение" от "разочарования" или "сарказм" от "похвалы".</li>
+                  <li><strong>Извлечение actionable insights.</strong> Самое ценное -- AI может не просто пересказать, что пишут пользователи, а перевести это на язык продуктовых решений. "Пользователи жалуются на сложность навигации в разделе грамматики" превращается в "Необходимо пересмотреть IA грамматического модуля, добавить progressive disclosure для уровней сложности".</li>
+                </ul>
+
+                <h4>Правильный workflow анализа отзывов</h4>
+                <ol>
+                  <li>Собери отзывы (копипаст, экспорт через AppFollow/Appfigures, или вручную)</li>
+                  <li>Очисти данные (убери спам, дубликаты, нерелевантные)</li>
+                  <li>Попроси AI кластеризовать по темам</li>
+                  <li>Для каждого кластера -- запроси детальный анализ</li>
+                  <li>Сформулируй инсайты и рекомендации</li>
+                  <li>Верифицируй ключевые находки (проверь вручную 10-15% отзывов)</li>
+                </ol>
+
+                <h4>Этические соображения -- это важно</h4>
+                <p>AI -- это ускоритель анализа, а не замена разговорам с пользователями. Вот границы, которые нельзя пересекать:</p>
+                <ul>
+                  <li>Не принимай продуктовые решения только на основе AI-анализа отзывов -- это предвзятая выборка (пишут те, кто очень доволен или очень недоволен)</li>
+                  <li>Не используй AI для "подтверждения" уже принятых решений -- это confirmation bias</li>
+                  <li>Всегда дополняй количественный анализ отзывов качественными интервью</li>
+                  <li>Помни: отзывы в сторах -- это не репрезентативная выборка всех пользователей</li>
+                </ul>
+                </div>
+            </section>
+
+            <!-- Section: Пример -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Пример</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">EXAMPLE</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p><strong>Задача:</strong> Проанализировать отзывы пользователей Babel из App Store и подготовить краткий отчёт для команды.</p>
+
+                <h4>Исходные данные: 10 отзывов из App Store (симулированные)</h4>
+                <pre><code>Отзыв 1 (5 звёзд): "Love this app! The pronunciation exercises are amazing.
+I've been using it for 3 months to learn German and can already hold basic
+conversations. The spaced repetition really works."
+
+Отзыв 2 (2 звезды): "App keeps crashing when I try to do the speaking exercises.
+This has been going on for 2 weeks. Please fix! I'm a premium subscriber and this
+is unacceptable."
+
+Отзыв 3 (4 звезды): "Great content but I wish there were more intermediate-level
+lessons. I finished the basics quickly and now feel stuck. Need more advanced grammar."
+
+Отзыв 4 (1 звезда): "After the update the app drains my battery like crazy.
+Also the new UI is confusing — I can't find my saved words anymore. Rolling back
+to the old version."
+
+Отзыв 5 (3 звезды): "Decent app for beginners. But the subscription is too expensive
+compared to Duolingo which is mostly free. $14.99/month is a lot for a language app."
+
+Отзыв 6 (5 звёзд): "The personalized learning path is what sets this app apart.
+It actually adapts to my mistakes and focuses on weak areas. Much better than
+Duolingo's one-size-fits-all approach."
+
+Отзыв 7 (2 звезды): "No offline mode?? I commute on the subway and have no signal
+for 40 minutes. This is a dealbreaker. Babbel and Duolingo both have offline mode."
+
+Отзыв 8 (4 звезды): "I love the cultural notes with each lesson — helps me understand
+not just the language but the context. Would be perfect if you added more real-world
+dialogue practice."
+
+Отзыв 9 (1 звезда): "Tried to cancel my subscription and it was impossible to find
+the option. Had to google how to do it through App Store. Feels like a dark pattern.
+Also still getting charged even after I thought I cancelled."
+
+Отзыв 10 (3 звезды): "Good for vocabulary but the grammar explanations are weak.
+I need to use YouTube videos to actually understand the rules. An app at this price
+should explain grammar properly."</code></pre>
+
+                <h4>Промпт для AI</h4>
+                <pre><code>Ты — UX-исследователь с опытом в EdTech и мобильных приложениях для изучения
+языков.
+
+Ниже — 10 отзывов пользователей приложения Babel из App Store.
+Проанализируй их и предоставь:
+
+1. Кластеризацию по темам: сгруппируй отзывы по основным темам,
+   укажи количество отзывов в каждой теме и средний рейтинг
+2. Топ-3 проблемы: ранжируй по серьёзности (влияние на retention × частота)
+3. Топ-3 сильные стороны: что пользователи ценят больше всего
+4. Sentiment breakdown: общее распределение тональности
+5. Actionable рекомендации: 3 конкретных улучшения с обоснованием
+
+Формат: структурированный отчёт с заголовками, подходящий для шеринга
+с командой в Slack/Notion.
+
+[Далее вставляются все 10 отзывов]</code></pre>
+
+                <h4>Ответ AI</h4>
+
+                <p><strong>Анализ отзывов Babel -- App Store (n=10)</strong></p>
+
+                <p><strong>1. Кластеризация по темам</strong></p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Тема</th>
+                        <th>Отзывы</th>
+                        <th>Кол-во</th>
+                        <th>Средний рейтинг</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Технические проблемы</td><td>#2, #4</td><td>2</td><td>1.5</td></tr>
+                      <tr><td>Контент и уровни сложности</td><td>#3, #8, #10</td><td>3</td><td>3.7</td></tr>
+                      <tr><td>Ценообразование и подписка</td><td>#5, #9</td><td>2</td><td>2.0</td></tr>
+                      <tr><td>Отсутствующие фичи</td><td>#7</td><td>1</td><td>2.0</td></tr>
+                      <tr><td>Позитивный опыт обучения</td><td>#1, #6</td><td>2</td><td>5.0</td></tr>
+                      <tr><td>Персонализация</td><td>#6</td><td>1</td><td>5.0</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p><strong>2. Топ-3 проблемы (по серьёзности)</strong></p>
+                <ol>
+                  <li>
+                    <strong>Технические баги после обновления</strong> (критично)
+                    <ul>
+                      <li>Краши в speaking exercises, battery drain, потеря UX-привычек</li>
+                      <li>Влияние: прямая угроза retention платящих пользователей</li>
+                      <li>Цитата: "I'm a premium subscriber and this is unacceptable"</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Ценообразование и управление подпиской</strong> (высоко)
+                    <ul>
+                      <li>$14.99/мес воспринимается как дорого vs. Duolingo</li>
+                      <li>Сложность отмены подписки вызывает негативный trust</li>
+                      <li>Цитата: "Feels like a dark pattern"</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Недостаток промежуточного и продвинутого контента</strong> (средне)
+                    <ul>
+                      <li>Пользователи "упираются в потолок" после базового уровня</li>
+                      <li>Слабые объяснения грамматики вынуждают искать другие ресурсы</li>
+                      <li>Цитата: "I finished the basics quickly and now feel stuck"</li>
+                    </ul>
+                  </li>
+                </ol>
+
+                <p><strong>3. Топ-3 сильные стороны</strong></p>
+                <ol>
+                  <li><strong>Персонализированный путь обучения</strong> -- адаптация к ошибкам пользователя (упоминается как ключевой дифференциатор)</li>
+                  <li><strong>Упражнения на произношение</strong> -- выделяются как "amazing"</li>
+                  <li><strong>Культурный контекст</strong> -- культурные заметки к урокам ценятся за глубину</li>
+                </ol>
+
+                <p><strong>4. Sentiment breakdown</strong></p>
+                <ul>
+                  <li>Позитивный: 30% (отзывы #1, #6, #8)</li>
+                  <li>Смешанный: 30% (отзывы #3, #5, #10)</li>
+                  <li>Негативный: 40% (отзывы #2, #4, #7, #9)</li>
+                </ul>
+                <div class="note">
+                  <p>Примечание: выборка из 10 отзывов не является репрезентативной. Для статистически значимых выводов рекомендуется анализ 100+ отзывов.</p>
+                </div>
+
+                <p><strong>5. Actionable рекомендации</strong></p>
+                <ol>
+                  <li><strong>Срочно: стабилизация после последнего обновления.</strong> Краши speaking exercises и battery drain -- это P0. Платящие пользователи уходят из-за багов, а не из-за продукта. Рекомендация: hotfix + in-app сообщение "мы знаем о проблеме и работаем над ней".</li>
+                  <li><strong>Краткосрочно: пересмотр ценностного предложения подписки.</strong> Не обязательно снижать цену -- нужно лучше объяснять, за что пользователь платит (vs. Duolingo). Также: упростить отмену подписки -- dark patterns разрушают trust и генерируют 1-звёздочные отзывы.</li>
+                  <li><strong>Среднесрочно: расширение контента для intermediate+.</strong> Добавить продвинутые грамматические модули с подробными объяснениями. Рассмотреть AI-генерацию диалогов для практики реальных ситуаций -- это закроет запросы из отзывов #3, #8 и #10 одновременно.</li>
+                </ol>
+
+                <hr>
+                <p>Обрати внимание на несколько вещей в этом примере:</p>
+                <ul>
+                  <li>AI не просто перечислил проблемы -- он приоритизировал их по влиянию на бизнес</li>
+                  <li>Каждая рекомендация привязана к конкретным отзывам</li>
+                  <li>AI сам отметил ограничение выборки (10 отзывов -- не репрезентативно)</li>
+                  <li>Формат готов для копирования в Notion или Slack</li>
+                </ul>
+                </div>
+            </section>
+
+            <!-- Section: Твоё задание -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary-container"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Твоё задание</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">ASSIGNMENT</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-primary-container/30">
+                    <p><strong>Скопируй 20-30 реальных отзывов Babel (или аналогичного language learning app) из App Store или Google Play.</strong></p>
+
+                <p>Если Babel не представлен в сторах -- возьми отзывы Duolingo, Babbel, Busuu или любого другого приложения для изучения языков. Главное -- реальные отзывы, а не выдуманные.</p>
+
+                <h4>Что нужно сделать</h4>
+                <ol>
+                  <li>Собери 20-30 отзывов (микс позитивных, негативных и нейтральных)</li>
+                  <li>Вставь их в ChatGPT или Claude с промптом для анализа</li>
+                  <li>Попроси AI выделить:
+                    <ul>
+                      <li>5 главных проблем пользователей (ранжированных по серьёзности)</li>
+                      <li>3 самых любимых фичи (что удерживает пользователей)</li>
+                      <li>2 возможности для новых функций (чего не хватает)</li>
+                    </ul>
+                  </li>
+                  <li>Подготовь краткий отчёт для команды (формат: Notion-заметка или Google Doc)</li>
+                  <li>Добавь свою интерпретацию -- где ты согласна с AI, а где нет</li>
+                </ol>
+
+                <p><strong>Бонус:</strong> Запроси у AI тот же анализ дважды -- один раз просто "проанализируй отзывы", второй раз с полным промптом (роль + контекст + задача + формат). Сравни качество результатов. Разница тебя удивит.</p>
+
+                <h4>Чек-лист для самопроверки</h4>
+                <ul class="checklist">
+                  <li><label><input type="checkbox"> Использованы реальные отзывы (не выдуманные)</label></li>
+                  <li><label><input type="checkbox"> Количество отзывов -- 20 или больше</label></li>
+                  <li><label><input type="checkbox"> Промпт включает роль, контекст и конкретную задачу</label></li>
+                  <li><label><input type="checkbox"> AI выделил проблемы, сильные стороны и возможности</label></li>
+                  <li><label><input type="checkbox"> Проблемы ранжированы (не просто список, а приоритизация)</label></li>
+                  <li><label><input type="checkbox"> Подготовлен отчёт, который можно показать команде</label></li>
+                  <li><label><input type="checkbox"> Добавлена твоя собственная интерпретация результатов</label></li>
+                  <li><label><input type="checkbox"> Ты верифицировала хотя бы 2-3 вывода AI, перечитав соответствующие отзывы вручную</label></li>
+                </ul>
+                </div>
+            </section>
+
+            <!-- Completion checkbox -->
+            <div class="mt-12 mb-8">
+                <label class="completion-checkbox">
+                    <input type="checkbox" class="module-checkbox" data-module="2">
+                    <span>Задание выполнено</span>
+                </label>
+            </div>
+
+            <!-- Prev / Next Navigation -->
+            <nav class="flex items-center justify-between py-8 border-t border-outline-variant/15">
+                <a href="/module/1" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors"><span class="material-symbols-outlined text-base">chevron_left</span><span>Предыдущий модуль</span></a>
+                <a href="/module/3" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors ml-auto"><span>Следующий модуль</span><span class="material-symbols-outlined text-base">chevron_right</span></a>
+            </nav>
+        </article>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-12 px-6 md:px-8 bg-background border-t border-on-surface/10">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30">
+            AI.PM_LABS 2026
+        </div>
+        <div class="flex gap-8">
+            <a class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30 hover:text-on-surface transition-colors" href="/">Модули</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Dot-matrix decorative strip -->
+<div class="h-6 w-full dot-matrix opacity-5 text-primary"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html class="dark" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Модуль 8: Свой AI-инструмент — AI.PM_LABS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-primary": "#690100",
+                "on-secondary": "#2f3131",
+                "primary-fixed-dim": "#ffb4a8",
+                "surface-container-high": "#2a2a2a",
+                "on-secondary-fixed-variant": "#454747",
+                "surface-bright": "#393939",
+                "secondary-fixed": "#e3e2e2",
+                "inverse-surface": "#e2e2e2",
+                "secondary-container": "#454747",
+                "on-primary-container": "#5c0000",
+                "error-container": "#93000a",
+                "surface-tint": "#ffb4a8",
+                "primary-container": "#ff5540",
+                "secondary-fixed-dim": "#c6c6c6",
+                "on-tertiary": "#2d3133",
+                "inverse-on-surface": "#303030",
+                "on-tertiary-fixed-variant": "#444749",
+                "surface-container-low": "#1b1b1b",
+                "on-primary-fixed-variant": "#930100",
+                "background": "#131313",
+                "on-tertiary-fixed": "#191c1e",
+                "surface-container-lowest": "#0e0e0e",
+                "outline": "#b18780",
+                "surface-dim": "#131313",
+                "error": "#ffb4ab",
+                "on-surface-variant": "#ebbbb4",
+                "inverse-primary": "#c00100",
+                "primary-fixed": "#ffdad4",
+                "on-primary-fixed": "#410000",
+                "primary": "#ffb4a8",
+                "on-secondary-container": "#b5b5b5",
+                "secondary": "#c6c6c6",
+                "on-secondary-fixed": "#1a1c1c",
+                "surface-container": "#1f1f1f",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "on-error-container": "#ffdad6",
+                "tertiary-fixed": "#e0e3e5",
+                "on-surface": "#e2e2e2",
+                "surface-container-highest": "#353535",
+                "surface-variant": "#353535",
+                "tertiary": "#c4c7c9",
+                "tertiary-container": "#8e9193",
+                "on-background": "#e2e2e2",
+                "on-error": "#690005",
+                "outline-variant": "#603e39",
+                "on-tertiary-container": "#272a2c",
+                "surface": "#131313"
+            },
+            fontFamily: {
+                "headline": ["Space Grotesk", "Inter", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Space Grotesk", "Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+    },
+}
+</script>
+<style>
+.dot-matrix {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+.glass-panel {
+    backdrop-filter: blur(20px);
+    background-color: rgba(53, 53, 53, 0.6);
+}
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+}
+
+/* Content prose styles */
+.module-prose p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose h3 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+.module-prose h4 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 1.75rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+}
+.module-prose strong {
+    color: #e2e2e2;
+    font-weight: 600;
+}
+.module-prose em {
+    color: rgba(226, 226, 226, 0.7);
+}
+.module-prose a {
+    color: #ffb4a8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.module-prose a:hover {
+    color: #ffdad4;
+}
+.module-prose blockquote {
+    border-left: 3px solid #ffb4a8;
+    padding: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+    background: rgba(31, 31, 31, 0.8);
+    border-radius: 0 0.125rem 0.125rem 0;
+}
+.module-prose blockquote p {
+    margin-bottom: 0.5rem;
+    color: rgba(226, 226, 226, 0.7);
+    font-style: italic;
+}
+.module-prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+.module-prose pre {
+    background: #0e0e0e;
+    border: 1px solid rgba(96, 62, 57, 0.3);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.module-prose pre code {
+    color: rgba(226, 226, 226, 0.75);
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+}
+.module-prose code {
+    background: rgba(31, 31, 31, 0.8);
+    color: #ffb4a8;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.125rem;
+    font-size: 0.875em;
+    border: 1px solid rgba(96, 62, 57, 0.2);
+}
+.module-prose ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+}
+.module-prose ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    width: 6px;
+    height: 6px;
+    background: #ffb4a8;
+    border-radius: 1px;
+}
+.module-prose ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+    counter-reset: ol-counter;
+}
+.module-prose ol > li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+    counter-increment: ol-counter;
+}
+.module-prose ol > li::before {
+    content: counter(ol-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffb4a8;
+    background: rgba(255, 85, 64, 0.12);
+    width: 1.4rem;
+    height: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.125rem;
+}
+/* Nested lists */
+.module-prose ul ul,
+.module-prose ol ul,
+.module-prose ul ol,
+.module-prose ol ol {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+.module-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+}
+.module-prose thead th {
+    font-family: "Inter", sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(226, 226, 226, 0.6);
+    background: #1b1b1b;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.3);
+    font-weight: 600;
+}
+.module-prose tbody td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.12);
+    color: rgba(226, 226, 226, 0.75);
+    vertical-align: top;
+}
+.module-prose tbody tr:hover {
+    background: rgba(42, 42, 42, 0.4);
+}
+.module-prose hr {
+    border: none;
+    height: 1px;
+    background: rgba(96, 62, 57, 0.25);
+    margin: 2rem 0;
+}
+.module-prose .note,
+.module-prose .data-block {
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin: 1rem 0;
+}
+.module-prose .step-label {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: #ffb4a8;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.module-prose .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+/* Checklist items */
+.module-prose .checklist {
+    list-style: none;
+    padding-left: 0;
+}
+.module-prose .checklist li {
+    padding-left: 0;
+    margin-bottom: 0.4rem;
+}
+.module-prose .checklist li::before {
+    display: none;
+}
+.module-prose .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: rgba(226, 226, 226, 0.75);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.module-prose .checklist input[type="checkbox"] {
+    margin-top: 0.3rem;
+    accent-color: #ffb4a8;
+    flex-shrink: 0;
+}
+
+/* Module completion checkbox */
+.completion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+.completion-checkbox:hover {
+    border-color: rgba(255, 180, 168, 0.3);
+    background: rgba(42, 42, 42, 0.5);
+}
+.completion-checkbox input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: #ffb4a8;
+    cursor: pointer;
+}
+.completion-checkbox span {
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(226, 226, 226, 0.7);
+}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-8 h-16">
+    <a href="/" class="font-headline text-xl font-bold text-on-surface tracking-tighter hover:text-primary transition-colors">AI.PM_LABS</a>
+    <a class="font-body uppercase tracking-[0.05em] text-sm text-on-surface/60 hover:text-primary transition-colors duration-300 flex items-center space-x-1" href="/"><span class="material-symbols-outlined text-base">arrow_back</span><span>Все модули</span></a>
+</nav>
+
+<!-- Main Content -->
+<main class="pt-20 pb-16 min-h-screen">
+    <div class="max-w-4xl mx-auto px-6 md:px-8">
+
+        <!-- Back link -->
+        <a href="/" class="inline-flex items-center space-x-2 text-on-surface/50 hover:text-primary transition-colors mb-8 group">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            <span class="font-body text-xs tracking-[0.1em] uppercase">Назад к модулям</span>
+        </a>
+
+        <!-- Module Header -->
+        <header class="mb-12">
+            <!-- Phase label -->
+            <div class="flex items-center space-x-4 mb-4">
+                <span class="font-headline text-[0.6875rem] text-primary tracking-[0.3em] uppercase opacity-80">MODULE_08</span>
+                <div class="h-[1px] w-12 bg-outline-variant/30"></div>
+                <span class="font-body text-[0.6875rem] text-on-surface/40 tracking-[0.3em] uppercase">Продвинутый</span>
+            </div>
+            <!-- Title -->
+            <h1 class="font-body text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter text-on-surface mb-6">Свой AI-инструмент</h1>
+            <!-- Meta badges -->
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-red-400">
+                    <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+                    <span>Продвинутый</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-headline text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">build</span>
+                    <span>Claude Code</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">schedule</span>
+                    <span>60 мин</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <article class="module-page">
+
+            <!-- Section: Теория -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Теория</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">THEORY</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p>Это финальный модуль, и он -- кульминация всего, чему ты научилась. Ты создашь свой собственный AI-инструмент -- настоящее веб-приложение, которое работает в браузере и решает конкретную задачу твоей команды.</p>
+
+                <p>Что значит "создать приложение" с Claude Code? Это не значит, что ты станешь разработчиком. Это значит, что ты выступаешь в роли <strong>продакта и проектировщика</strong>, а Claude Code -- в роли всей инженерной команды. Ты описываешь, что нужно, принимаешь решения по функционалу, тестируешь результат и даёшь обратную связь. Код пишет Claude Code.</p>
+
+                <p>Какие инструменты может создать PM для своей работы? Вот несколько идей:</p>
+                <ul>
+                  <li><strong>FAQ-бот для команды</strong> -- вместо того чтобы в сотый раз отвечать на "А какая у нас целевая аудитория?", создай бота, который знает всё о продукте и отвечает мгновенно.</li>
+                  <li><strong>Анализатор отзывов</strong> -- загружаешь отзывы, получаешь автоматическую категоризацию и топ-проблем.</li>
+                  <li><strong>Генератор user stories</strong> -- описываешь фичу в свободной форме, получаешь структурированные user stories с acceptance criteria.</li>
+                  <li><strong>Дашборд с AI-инсайтами</strong> -- загружаешь метрики, получаешь не только графики, но и текстовые выводы: "Retention упал на 3% -- возможно, связано с релизом 2.4.1 от 15 марта."</li>
+                </ul>
+
+                <p>Очень упрощённо: веб-приложение -- это программа, которая работает на сервере и отдаёт страницы в браузер. Когда ты открываешь ссылку, браузер обращается к серверу, сервер генерирует ответ -- и ты видишь интерфейс. Claude Code может создать и серверную часть (Python + FastAPI или Flask), и интерфейс (HTML + CSS + JavaScript).</p>
+
+                <p>А что такое деплой на Render.com? Это когда ты выкладываешь код на GitHub, подключаешь Render.com, и он автоматически запускает твоё приложение на своём сервере. После этого у тебя есть ссылка вида <code>my-tool.onrender.com</code>, которую можно отправить коллегам. Бесплатный тариф Render.com вполне подходит для внутренних инструментов.</p>
+
+                <p>Запомни главное: ты не становишься разработчиком. Ты получаешь <strong>суперсилу</strong> -- возможность превращать идеи в рабочие инструменты за часы, а не недели. Это меняет правила игры.</p>
+              
+<h4>Вайб-кодинг: суперсила продакт-менеджера</h4>
+
+<p>Это финальный модуль, и он — кульминация всего, чему ты научилась. Но прежде чем ты начнёшь создавать свой инструмент, давай поговорим о главном тренде, который меняет роль PM навсегда: <strong>вайб-кодинг</strong>.</p>
+
+<p>В феврале 2025 года Андрей Карпати — один из основателей OpenAI — написал: «Я кодирую на вайбах. Полностью отдаёшься вайбу, забываешь, что код существует. Просто видишь вещи, говоришь вещи, запускаешь вещи, копируешь ошибки — и оно как-то работает.» Этот твит стал манифестом нового подхода к созданию программ. За год термин стал настолько популярным, что Collins Dictionary назвал его словом года.</p>
+
+<p>Почему это важно именно для тебя? Потому что 63% людей, использующих вайб-кодинг, — <strong>не разработчики</strong>. Это продакт-менеджеры, дизайнеры, маркетологи, аналитики. Люди, у которых есть идеи, но нет навыков программирования. К 2026 году 73% продакт-менеджеров используют минимум один AI-инструмент в работе ежедневно.</p>
+
+<p>В Meta один продакт-менеджер (без технического бэкграунда) начал использовать вайб-кодинг и назвал это «суперсилой». Он создавал внутренние дашборды, автоматизировал отчёты и прототипировал фичи — без единого тикета в Jira для инженеров. Его коллеги не могли поверить, что это сделал PM, а не разработчик.</p>
+
+<p>Запомни главное: <strong>тебе не нужно становиться разработчиком — тебе нужно стать режиссёром</strong>. Ты описываешь, что хочешь. AI создаёт. Ты оцениваешь результат и направляешь процесс. Как режиссёр фильма — не снимает камерой сам, но определяет каждый кадр.</p>
+
+<h4>Сравнение инструментов для вайб-кодинга</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Инструмент</th>
+      <th>Для кого</th>
+      <th>Суперсила</th>
+      <th>Ограничения</th>
+      <th>Стоимость</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><a href="https://lovable.dev">Lovable</a></strong></td>
+      <td>Не-разработчики, PM</td>
+      <td>Полное приложение из одного описания</td>
+      <td>Меньше контроля над деталями</td>
+      <td>Бесплатный план + от $20/мес</td>
+    </tr>
+    <tr>
+      <td><strong><a href="https://bolt.new">Bolt.new</a></strong></td>
+      <td>Те, кто ценит прозрачность</td>
+      <td>Open-source, видишь весь код</td>
+      <td>Требует чуть больше технической интуиции</td>
+      <td>Бесплатно (open-source)</td>
+    </tr>
+    <tr>
+      <td><strong><a href="https://v0.dev">v0.dev</a></strong></td>
+      <td>Дизайнеры, фронтенд</td>
+      <td>Красивые React-компоненты</td>
+      <td>Только UI, не полные приложения</td>
+      <td>Бесплатный план + от $20/мес</td>
+    </tr>
+    <tr>
+      <td><strong><a href="https://replit.com">Replit</a></strong></td>
+      <td>Все — от новичков до разработчиков</td>
+      <td>Всё в браузере: код, запуск, деплой</td>
+      <td>Производительность на бесплатном плане</td>
+      <td>Бесплатный план + от $25/мес</td>
+    </tr>
+    <tr>
+      <td><strong>Claude Code</strong></td>
+      <td>PM с техническим любопытством</td>
+      <td>Максимальная гибкость и контроль</td>
+      <td>Нужен терминал</td>
+      <td>По API-usage (~$5-20/проект)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Рабочий процесс: от идеи до рабочего инструмента</h4>
+
+<ol>
+  <li><strong>Идея</strong> — формулируешь, какой инструмент нужен, как PM (user stories, acceptance criteria)</li>
+  <li><strong>Дизайн в <a href="https://stitch.withgoogle.com">Stitch</a></strong> — создаёшь визуальный макет, экспортируешь Design.md</li>
+  <li><strong>Сборка в Lovable или Claude Code</strong> — генерируешь рабочее приложение</li>
+  <li><strong>Деплой на <a href="https://render.com">Render.com</a></strong> — публикуешь и делишься ссылкой с командой</li>
+</ol>
+
+<p>Рынок no-code и AI-разработки превысил <strong>$50 млрд в 2026 году</strong>. Это не хайп — это новая реальность. И продакт-менеджеры, которые освоят эти инструменты первыми, получат непропорциональное преимущество.</p>
+                </div>
+            </section>
+
+            <!-- Section: Пример -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Пример</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">EXAMPLE</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p>Давай создадим FAQ-бот для продуктовой команды -- инструмент, который отвечает на частые вопросы о продукте, роадмапе и процессах.</p>
+
+                <p class="step-label">Шаг 1: Определяем, что делает инструмент</p>
+                <p>Прежде чем писать что-либо, формулируем требования (ты же PM!):</p>
+                <ul>
+                  <li>Веб-интерфейс с чатом -- как ChatGPT, только для нашей команды.</li>
+                  <li>Бот знает о продукте: целевая аудитория, ключевые метрики, текущий роадмап, процессы (как мы делаем релизы, как приоритизируем фичи).</li>
+                  <li>Вся "база знаний" хранится в обычном текстовом файле, который легко обновить.</li>
+                  <li>Ответы должны быть короткими и по делу.</li>
+                </ul>
+
+                <p class="step-label">Шаг 2: Просим Claude Code создать приложение</p>
+                <p>Пишем:</p>
+                <blockquote>
+                  <p>"Создай веб-приложение "Командный FAQ-бот". Это чат-интерфейс, где сотрудники могут задавать вопросы о продукте, и бот отвечает на основе базы знаний. Используй Python, FastAPI для бэкенда и простой HTML+CSS+JS для фронтенда. Бот должен использовать API Anthropic Claude для генерации ответов. База знаний -- текстовый файл knowledge_base.txt, который передаётся в промпт. Интерфейс -- минимальный, чистый, с историей сообщений."</p>
+                </blockquote>
+                <p>Claude Code начинает создавать файлы. Он создаст структуру проекта: серверный файл, HTML-шаблон, CSS-стили, JavaScript для чата, файл с базой знаний, файл зависимостей и конфигурацию. Это несколько файлов, но тебе не нужно понимать каждую строчку -- Claude Code всё объяснит.</p>
+
+                <p class="step-label">Шаг 3: Наполняем базу знаний</p>
+                <p>Claude Code создаст файл <code>knowledge_base.txt</code> с примерным содержимым. Мы заменяем его реальной информацией:</p>
+                <blockquote>
+                  <p>"Замени содержимое knowledge_base.txt на следующее:</p>
+                  <p>Продукт: Babel -- приложение для изучения иностранных языков.<br>
+                  Целевая аудитория: взрослые 25-45 лет, которые хотят выучить язык для путешествий или карьеры.<br>
+                  Ключевые метрики: DAU -- 150K, MAU -- 890K, D1 retention -- 42%, D7 -- 28%, конверсия в подписку -- 5.2%.<br>
+                  Текущий роадмап Q2: 1) Новый онбординг с мини-уроком, 2) Геймификация -- дейли-челленджи и серии, 3) AI-тьютор для произношения.<br>
+                  Процесс релиза: двухнедельные спринты, релиз по четвергам, feature flags через LaunchDarkly.<br>
+                  Приоритизация: RICE-фреймворк. Все запросы -- в Jira-борду "Feature Requests"."</p>
+                </blockquote>
+
+                <p class="step-label">Шаг 4: Тестируем</p>
+                <p>Просим Claude Code запустить приложение:</p>
+                <blockquote>
+                  <p>"Запусти приложение"</p>
+                </blockquote>
+                <p>Claude Code устанавливает зависимости и запускает сервер. Открываем в браузере <code>http://localhost:8000</code> и видим чат-интерфейс. Пробуем:</p>
+                <ul>
+                  <li>"Какая у нас целевая аудитория?" -- Бот отвечает точно из базы знаний.</li>
+                  <li>"Когда следующий релиз?" -- "Релизы происходят по четвергам, в рамках двухнедельных спринтов."</li>
+                  <li>"Какой у нас D7 retention?" -- "D7 retention составляет 28%."</li>
+                  <li>"Как приоритизировать фичу?" -- "Мы используем RICE-фреймворк. Заведите запрос в Jira-борде "Feature Requests"."</li>
+                </ul>
+                <p>Работает! Но хочется лучше.</p>
+
+                <p class="step-label">Шаг 5: Итерируем</p>
+                <blockquote>
+                  <p>"Добавь в интерфейс: 1) Заголовок "Babel Team FAQ" с логотипом, 2) Индикатор загрузки, пока бот думает, 3) Возможность оценить ответ (палец вверх/вниз), 4) Приветственное сообщение при открытии чата."</p>
+                </blockquote>
+                <p>Claude Code обновляет файлы. Обновляем страницу -- и видим более законченный продукт.</p>
+
+                <p class="step-label">Шаг 6: Деплоим (бонус)</p>
+                <p>Когда ты довольна результатом, можно выложить бот в интернет, чтобы коллеги пользовались:</p>
+                <blockquote>
+                  <p>"Подготовь проект к деплою на Render.com. Добавь Dockerfile или render.yaml, и инструкцию, как задеплоить."</p>
+                </blockquote>
+                <p>Claude Code добавит необходимые файлы. Дальше -- создаёшь аккаунт на Render.com, подключаешь GitHub-репозиторий, указываешь переменную окружения <code>ANTHROPIC_API_KEY</code> -- и через пару минут у тебя есть ссылка, которую можно отправить всей команде.</p>
+
+                <p>Ты только что создала полноценный внутренний инструмент. Без единой строчки кода, написанной вручную. От идеи до рабочего продукта -- за один час.</p>
+              
+<h4>Пример: создаём «Дашборд приоритизации фич» в Lovable</h4>
+
+<p>Давай создадим инструмент, которым ты будешь пользоваться каждую неделю — дашборд для приоритизации фич по RICE-фреймворку.</p>
+
+<p><strong>Подход 1: Lovable (5 минут)</strong></p>
+
+<p>Заходим на <a href="https://lovable.dev">lovable.dev</a> и пишем:</p>
+
+<blockquote>
+«Создай веб-приложение "Feature Prioritization Dashboard". Пользователь добавляет фичи с полями: название, описание, Reach (1-10), Impact (1-10), Confidence (1-10), Effort (1-10). Приложение автоматически считает RICE-score по формуле (Reach * Impact * Confidence) / Effort. Фичи отображаются в таблице, сортированной по RICE-score. Вверху — график-бабблы, где размер пузырька = RICE-score, ось X = Effort, ось Y = Impact. Дизайн минимальный, профессиональный, с тёмной темой. Возможность экспорта в CSV.»
+</blockquote>
+
+<p>Lovable генерирует полное приложение — с интерфейсом, логикой расчёта, графиками и экспортом. Ты видишь результат в превью-окне. Можешь итерировать: «Добавь цветовую кодировку по квадрантам: зелёный — high impact/low effort, красный — low impact/high effort». Lovable обновляет приложение за секунды.</p>
+
+<p><strong>Подход 2: Claude Code (15 минут)</strong></p>
+
+<p>Тот же результат через Claude Code:</p>
+
+<blockquote>
+«Создай веб-приложение для приоритизации фич по RICE-фреймворку. Python + FastAPI бэкенд, HTML+CSS+JS фронтенд. Таблица с сортировкой, bubble chart, экспорт в CSV. Данные хранятся в JSON-файле. Тёмная тема.»
+</blockquote>
+
+<p>Claude Code создаёт файлы, ты запускаешь сервер, итерируешь. Больше контроля, но больше шагов.</p>
+
+<p><strong>Сравнение подходов:</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Критерий</th>
+      <th>Lovable</th>
+      <th>Claude Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Время до рабочего результата</td>
+      <td>5 минут</td>
+      <td>15-20 минут</td>
+    </tr>
+    <tr>
+      <td>Необходимость терминала</td>
+      <td>Нет</td>
+      <td>Да</td>
+    </tr>
+    <tr>
+      <td>Контроль над кодом</td>
+      <td>Средний</td>
+      <td>Полный</td>
+    </tr>
+    <tr>
+      <td>Кастомизация</td>
+      <td>Через промпты</td>
+      <td>Через промпты + прямое редактирование</td>
+    </tr>
+    <tr>
+      <td>Деплой</td>
+      <td>Встроенный</td>
+      <td>Через Render/Vercel</td>
+    </tr>
+    <tr>
+      <td>Лучше для</td>
+      <td>Быстрого MVP, демо</td>
+      <td>Кастомных решений, интеграций</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Вывод:</strong> для быстрого прототипа и демо стейкхолдерам — Lovable быстрее. Для инструмента, который ты будешь развивать и кастомизировать — Claude Code даёт больше гибкости. Лучшая стратегия — начать в Lovable, а потом перейти в Claude Code для сложных доработок.</p>
+                </div>
+            </section>
+
+            <!-- Section: Твоё задание -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary-container"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Твоё задание</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">ASSIGNMENT</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-primary-container/30">
+                    <h4>Твоё задание</h4>
+
+<p>Создай свой AI-инструмент! Используй <strong>любой из инструментов</strong>: Lovable, Stitch + Claude Code, или чистый Claude Code. Выбери одну из идей (или придумай свою):</p>
+
+<ol>
+  <li><strong>FAQ-бот для команды</strong> — отвечает на вопросы о продукте, метриках, процессах и роадмапе. Наполни базу знаний реальной (или реалистичной) информацией о своём продукте.</li>
+  <li><strong>Анализатор отзывов</strong> — веб-приложение, куда загружаешь текст отзывов (или CSV), и оно автоматически категоризирует фидбек по темам, определяет тональность и выдаёт саммари с рекомендациями.</li>
+  <li><strong>Генератор user stories</strong> — вводишь описание фичи в свободной форме, получаешь структурированные user stories с acceptance criteria, edge cases и оценкой сложности.</li>
+  <li><strong>Дашборд с AI-инсайтами</strong> — загружаешь CSV с метриками, получаешь визуализации (графики) и текстовые AI-инсайты: что выросло, что упало, возможные причины и рекомендации.</li>
+  <li><strong>Дашборд приоритизации фич</strong> — RICE-калькулятор с визуализацией, таблицей и экспортом.</li>
+</ol>
+
+<p>Протестируй инструмент, сделай минимум 2 итерации улучшений.</p>
+
+<p><strong>Бонус-челлендж:</strong> создай один и тот же инструмент двумя способами — через Lovable и через Claude Code. Сравни результаты: что получилось быстрее? Что качественнее? Какой подход подходит для какого типа задач?</p>
+
+<p><strong>Бонус:</strong> Задеплой свой инструмент на Render.com и отправь ссылку коллеге!</p>
+                </div>
+            </section>
+
+            <!-- Completion checkbox -->
+            <div class="mt-12 mb-8">
+                <label class="completion-checkbox">
+                    <input type="checkbox" class="module-checkbox" data-module="8">
+                    <span>Задание выполнено</span>
+                </label>
+            </div>
+
+            <!-- Prev / Next Navigation -->
+            <nav class="flex items-center justify-between py-8 border-t border-outline-variant/15">
+                <a href="/module/7" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors"><span class="material-symbols-outlined text-base">chevron_left</span><span>Предыдущий модуль</span></a>
+                <a href="/module/9" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors ml-auto"><span>Следующий модуль</span><span class="material-symbols-outlined text-base">chevron_right</span></a>
+            </nav>
+        </article>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-12 px-6 md:px-8 bg-background border-t border-on-surface/10">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30">
+            AI.PM_LABS 2026
+        </div>
+        <div class="flex gap-8">
+            <a class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30 hover:text-on-surface transition-colors" href="/">Модули</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Dot-matrix decorative strip -->
+<div class="h-6 w-full dot-matrix opacity-5 text-primary"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

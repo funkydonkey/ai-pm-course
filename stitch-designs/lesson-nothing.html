@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI.PM_LABS - Lesson View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#690100",
+                        "on-secondary": "#2f3131",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-bright": "#393939",
+                        "secondary-fixed": "#e3e2e2",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-container": "#454747",
+                        "on-primary-container": "#5c0000",
+                        "error-container": "#93000a",
+                        "surface-tint": "#ffb4a8",
+                        "primary-container": "#ff5540",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-tertiary": "#2d3133",
+                        "inverse-on-surface": "#303030",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-container-low": "#1b1b1b",
+                        "on-primary-fixed-variant": "#930100",
+                        "background": "#131313",
+                        "on-tertiary-fixed": "#191c1e",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline": "#b18780",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#ebbbb4",
+                        "inverse-primary": "#c00100",
+                        "primary-fixed": "#ffdad4",
+                        "on-primary-fixed": "#410000",
+                        "primary": "#ffb4a8",
+                        "on-secondary-container": "#b5b5b5",
+                        "secondary": "#c6c6c6",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-container": "#1f1f1f",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-surface": "#e2e2e2",
+                        "surface-container-highest": "#353535",
+                        "surface-variant": "#353535",
+                        "tertiary": "#c4c7c9",
+                        "tertiary-container": "#8e9193",
+                        "on-background": "#e2e2e2",
+                        "on-error": "#690005",
+                        "outline-variant": "#603e39",
+                        "on-tertiary-container": "#272a2c",
+                        "surface": "#131313"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .dot-matrix {
+            background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+            background-size: 4px 4px;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background-color: rgba(53, 53, 53, 0.6);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-8 h-16 w-full">
+<div class="font-['Space_Grotesk'] text-xl font-bold text-[#E2E2E2] tracking-tighter">AI.PM_LABS</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.05em] text-sm text-[#FFB4A8] border-b border-[#FFB4A8] pb-1 transition-colors duration-300" href="#">Curriculum</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.05em] text-sm text-[#E2E2E2]/60 hover:text-[#FFB4A8] transition-colors duration-300" href="#">Case Studies</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.05em] text-sm text-[#E2E2E2]/60 hover:text-[#FFB4A8] transition-colors duration-300" href="#">Library</a>
+</div>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-[#E2E2E2]/60 cursor-pointer hover:text-[#FFB4A8] transition-colors">settings</span>
+<span class="material-symbols-outlined text-[#E2E2E2]/60 cursor-pointer hover:text-[#FFB4A8] transition-colors">account_circle</span>
+</div>
+</nav>
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-[#1B1B1B]/80 backdrop-blur-2xl flex flex-col p-6 space-y-4 hidden lg:flex">
+<div class="mb-8">
+<h2 class="font-['Space_Grotesk'] text-[0.6875rem] uppercase tracking-widest text-[#E2E2E2] font-bold">LESSON TRACKER</h2>
+<p class="font-['Space_Grotesk'] text-[10px] text-[#E2E2E2]/40 tracking-wider">MODULE 01 / SYNTHESIS</p>
+</div>
+<nav class="space-y-1 flex-grow">
+<a class="flex items-center space-x-3 px-3 py-2 text-[#E2E2E2]/40 font-['Space_Grotesk'] text-[0.6875rem] uppercase tracking-widest hover:bg-[#2A2A2A] hover:text-[#E2E2E2] transition-all duration-200 rounded-sm" href="#">
+<span class="material-symbols-outlined">memory</span>
+<span>Core LLMs</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-[#FFB4A8] font-bold bg-[#2A2A2A] rounded-sm font-['Space_Grotesk'] text-[0.6875rem] uppercase tracking-widest transition-all duration-200" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span>Prompt Eng</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-[#E2E2E2]/40 font-['Space_Grotesk'] text-[0.6875rem] uppercase tracking-widest hover:bg-[#2A2A2A] hover:text-[#E2E2E2] transition-all duration-200 rounded-sm" href="#">
+<span class="material-symbols-outlined">strategy</span>
+<span>Product Strategy</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-[#E2E2E2]/40 font-['Space_Grotesk'] text-[0.6875rem] uppercase tracking-widest hover:bg-[#2A2A2A] hover:text-[#E2E2E2] transition-all duration-200 rounded-sm" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Metrics</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-[#E2E2E2]/40 font-['Space_Grotesk'] text-[0.6875rem] uppercase tracking-widest hover:bg-[#2A2A2A] hover:text-[#E2E2E2] transition-all duration-200 rounded-sm" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span>Final Lab</span>
+</a>
+</nav>
+<button class="mt-auto w-full py-3 bg-surface-container-high text-[#FFB4A8] font-['Space_Grotesk'] text-[10px] font-bold tracking-[0.2em] border border-outline-variant/20 hover:bg-[#2A2A2A] transition-colors">
+            UNLOCK CERTIFICATE
+        </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 px-8 pb-12 min-h-screen">
+<div class="max-w-7xl mx-auto grid grid-cols-12 gap-8">
+<!-- Video Player Column -->
+<div class="col-span-12 xl:col-span-8 space-y-12">
+<!-- Lesson Header -->
+<header class="space-y-2">
+<div class="flex items-center space-x-4">
+<span class="font-headline text-[0.6875rem] text-primary tracking-[0.3em] uppercase opacity-80">Phase 02</span>
+<div class="h-[1px] w-12 bg-outline-variant/30"></div>
+<span class="font-headline text-[0.6875rem] text-on-surface/40 tracking-[0.3em] uppercase">Lesson 04</span>
+</div>
+<h1 class="font-headline text-3xl md:text-5xl font-bold tracking-tighter text-on-surface">Prompt Engineering for Product Managers</h1>
+</header>
+<!-- Minimalist Video Player -->
+<section class="relative group">
+<div class="aspect-video bg-surface-container-low overflow-hidden relative border border-outline-variant/10">
+<img alt="AI and Product Management visualization" class="w-full h-full object-cover opacity-60 mix-blend-luminosity" data-alt="abstract digital visualization of complex neural network nodes glowing faintly in a dark minimalist void with geometric light patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtDyQtwOs7EeA82egn66TsMZ2Vf7mELxWYQDEuLpBMEO_pbCQpfxdo-QNI86CrPV_up4nHDpF_4B81Nz_bQuInbW87KTvUDR1QfuhGE2u-xtfyaMn4vavFnf_Vo-rrbN9B-dPnMIh_cPlvs5o16yyaVPEVdo9_KRDt2lvWngoP2A01ltjIsrRBhnAOTF1OGoal7RpuJwKT3sUmL-JYM4JaZcF2Okpo15rLzPgJ04K-J57J6HUXkYWKoqj2lLH5a0wDcLJMXFQ4JlD2"/>
+<!-- Video Controls Overlay -->
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="w-16 h-16 bg-on-surface/10 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-primary-container/20 transition-all border border-on-surface/20 group-hover:scale-110">
+<span class="material-symbols-outlined text-on-surface text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Minimal Progress Bar -->
+<div class="absolute bottom-0 left-0 w-full px-6 pb-6 pt-12 bg-gradient-to-t from-background/80 to-transparent">
+<div class="flex items-center justify-between font-label text-[10px] tracking-widest text-on-surface/60 mb-2">
+<span>12:45 / 24:00</span>
+<span class="uppercase">HD 1080P</span>
+</div>
+<div class="h-[2px] w-full bg-on-surface/10 relative">
+<div class="absolute top-0 left-0 h-full w-1/2 bg-primary"></div>
+<div class="absolute top-1/2 left-1/2 -translate-y-1/2 w-2 h-2 bg-on-surface rounded-full shadow-[0_0_10px_rgba(255,180,168,0.5)]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Tabs: Transcript & Notes -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
+<!-- Transcript Section -->
+<div class="space-y-6">
+<div class="flex items-center space-x-3 mb-2">
+<div class="w-2 h-2 bg-primary"></div>
+<h3 class="font-headline text-xs tracking-[0.2em] uppercase text-on-surface/80">Transcript</h3>
+</div>
+<div class="space-y-4 font-body text-sm leading-relaxed text-on-surface/60 overflow-y-auto max-h-[400px] pr-4 scrollbar-thin scrollbar-thumb-outline-variant">
+<p class="text-primary font-medium">[00:00] <span class="text-on-surface">Welcome back. In this session, we're shifting from the 'what' of LLMs to the 'how'—specifically, the art of prompt engineering through a product lens.</span></p>
+<p>[02:14] Understanding tokens is the first step. Think of tokens as the atomic units of LLM processing. For PMs, this is a cost and performance lever.</p>
+<p>[05:30] We'll cover Zero-Shot, Few-Shot, and Chain of Thought. These aren't just technical terms; they are your product's UX primitives.</p>
+<p>[08:45] Let's look at the implementation of temperature and top_p settings in a live search feature case study.</p>
+</div>
+</div>
+<!-- Notes Section -->
+<div class="space-y-6 md:border-l border-outline-variant/10 md:pl-12">
+<div class="flex items-center space-x-3 mb-2">
+<div class="w-2 h-2 bg-on-surface/20"></div>
+<h3 class="font-headline text-xs tracking-[0.2em] uppercase text-on-surface/80">Lesson Notes</h3>
+</div>
+<div class="space-y-6">
+<div class="p-4 bg-surface-container-lowest border border-outline-variant/5">
+<span class="font-label text-[10px] text-primary uppercase tracking-widest block mb-2">Key Takeaway</span>
+<p class="font-body text-sm text-on-surface/80 italic">"Prompt Engineering is the new interface between product requirements and system execution."</p>
+</div>
+<ul class="space-y-3 font-body text-sm text-on-surface/60">
+<li class="flex items-start space-x-2">
+<span class="material-symbols-outlined text-[14px] mt-1 text-primary">circle</span>
+<span>Define success metrics before engineering the prompt.</span>
+</li>
+<li class="flex items-start space-x-2">
+<span class="material-symbols-outlined text-[14px] mt-1 text-primary">circle</span>
+<span>Token management = Cost management.</span>
+</li>
+<li class="flex items-start space-x-2">
+<span class="material-symbols-outlined text-[14px] mt-1 text-primary">circle</span>
+<span>Few-shot prompting reduces hallucinations by 40% in structured outputs.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar Column -->
+<div class="col-span-12 xl:col-span-4 space-y-8">
+<!-- Lesson Resources Glass Panel -->
+<aside class="glass-panel p-8 border border-on-surface/5 rounded-lg space-y-8 sticky top-24">
+<div class="space-y-4">
+<h4 class="font-headline text-xs tracking-[0.3em] uppercase text-on-surface flex items-center justify-between">
+                            Resources
+                            <span class="w-8 h-[1px] bg-primary"></span>
+</h4>
+<div class="space-y-3">
+<a class="flex items-center justify-between group p-3 bg-surface-container/40 hover:bg-primary-container/10 transition-colors border border-outline-variant/10" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface/40 group-hover:text-primary">description</span>
+<span class="font-label text-[10px] tracking-widest text-on-surface/80 group-hover:text-on-surface uppercase">Framework_Template.PDF</span>
+</div>
+<span class="material-symbols-outlined text-on-surface/20 group-hover:text-primary">download</span>
+</a>
+<a class="flex items-center justify-between group p-3 bg-surface-container/40 hover:bg-primary-container/10 transition-colors border border-outline-variant/10" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface/40 group-hover:text-primary">database</span>
+<span class="font-label text-[10px] tracking-widest text-on-surface/80 group-hover:text-on-surface uppercase">Dataset_Library.JSON</span>
+</div>
+<span class="material-symbols-outlined text-on-surface/20 group-hover:text-primary">link</span>
+</a>
+<a class="flex items-center justify-between group p-3 bg-surface-container/40 hover:bg-primary-container/10 transition-colors border border-outline-variant/10" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface/40 group-hover:text-primary">code</span>
+<span class="font-label text-[10px] tracking-widest text-on-surface/80 group-hover:text-on-surface uppercase">Prompt_Tester.COLAB</span>
+</div>
+<span class="material-symbols-outlined text-on-surface/20 group-hover:text-primary">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Next Lesson CTA -->
+<div class="pt-8 border-t border-outline-variant/10 space-y-6">
+<div class="space-y-1">
+<span class="font-label text-[9px] text-on-surface/40 tracking-[0.4em] uppercase">Coming Up Next</span>
+<p class="font-headline text-lg font-bold text-on-surface leading-tight tracking-tight">The Strategy of Context Windows</p>
+</div>
+<button class="w-full py-4 bg-primary-container text-on-primary font-headline font-bold text-xs tracking-[0.2em] uppercase hover:bg-primary transition-all flex items-center justify-center space-x-2">
+<span>Next Lesson</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Dot Matrix Aesthetic Element -->
+<div class="h-12 w-full dot-matrix opacity-10"></div>
+</aside>
+<!-- Help Chip -->
+<div class="p-6 bg-surface-container-low border border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="font-label text-[10px] tracking-widest text-on-surface/60 uppercase">Lab Instructor Online</span>
+</div>
+<button class="font-headline text-[10px] text-primary tracking-widest uppercase hover:underline">Chat</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 mt-auto bg-[#131313] border-t border-[#E2E2E2]/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="font-['Space_Grotesk'] text-[10px] uppercase tracking-[0.2em] text-[#E2E2E2]/30">
+            ©2024 AI.PM SYNTHESIS — ALL RIGHTS RESERVED
+        </div>
+<div class="flex items-center space-x-8">
+<a class="font-['Space_Grotesk'] text-[10px] uppercase tracking-[0.2em] text-[#E2E2E2]/30 hover:text-[#E2E2E2] transition-opacity" href="#">Documentation</a>
+<a class="font-['Space_Grotesk'] text-[10px] uppercase tracking-[0.2em] text-[#E2E2E2]/30 hover:text-[#E2E2E2] transition-opacity" href="#">Privacy</a>
+<a class="font-['Space_Grotesk'] text-[10px] uppercase tracking-[0.2em] text-[#E2E2E2]/30 hover:text-[#E2E2E2] transition-opacity" href="#">Terms</a>
+<a class="font-['Space_Grotesk'] text-[10px] uppercase tracking-[0.2em] text-[#E2E2E2]/30 hover:text-[#E2E2E2] transition-opacity" href="#">Support</a>
+</div>
+</footer>
+</body></html>

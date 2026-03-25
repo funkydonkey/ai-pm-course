@@ -1,0 +1,920 @@
+/* ============================================
+   AI PM Course — Editorial/Magazine Style
+   ============================================ */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #FAFAFA;
+  color: #1A1A1A;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Layout --- */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+.hero {
+  padding: 80px 0 48px;
+  text-align: center;
+}
+
+.hero-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #2563EB;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #1A1A1A;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  font-weight: 400;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.hero-meta {
+  font-size: 14px;
+  color: #888;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================
+   Progress
+   ============================================ */
+.progress-section {
+  padding: 0 0 48px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.progress-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563EB;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: #E5E7EB;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #2563EB, #3B82F6);
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================
+   Module Cards
+   ============================================ */
+.modules-section {
+  padding: 0 0 64px;
+}
+
+.module-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.module-card:hover {
+  border-color: #D1D5DB;
+}
+
+.module-card.is-open {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 1px #2563EB;
+}
+
+/* --- Card Header (button) --- */
+.module-header {
+  display: block;
+  width: 100%;
+  padding: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  position: relative;
+}
+
+.module-header:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+.module-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.module-number {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2563EB;
+  font-variant-numeric: tabular-nums;
+}
+
+.module-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.module-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1A1A1A;
+  padding-right: 32px; /* space for chevron */
+}
+
+/* Chevron icon */
+.module-chevron {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 20px;
+  height: 20px;
+  color: #9CA3AF;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.module-card.is-open .module-chevron {
+  transform: rotate(180deg);
+}
+
+/* --- Badges --- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge-beginner {
+  background: #ECFDF5;
+  color: #065F46;
+}
+
+.badge-intermediate {
+  background: #FFF7ED;
+  color: #9A3412;
+}
+
+.badge-advanced {
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.badge-tool {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.badge-time {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+/* --- Card Body (collapsible) --- */
+.module-body {
+  display: grid;
+  /* animate height with grid trick */
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.module-card.is-open .module-body {
+  grid-template-rows: 1fr;
+}
+
+.module-content {
+  overflow: hidden;
+  padding: 0 24px;
+}
+
+.module-card.is-open .module-content {
+  padding: 0 24px 24px;
+}
+
+/* --- Content Blocks --- */
+.content-block {
+  padding: 20px 0;
+  border-top: 1px solid #F3F4F6;
+}
+
+.content-block:first-child {
+  border-top: 1px solid #E5E7EB;
+}
+
+.content-heading {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9CA3AF;
+  margin-bottom: 12px;
+}
+
+.content-block--task {
+  background: #FFFBEB;
+  margin: 0 -24px;
+  padding: 20px 24px;
+  border-top: 1px solid #FDE68A;
+  border-bottom: 1px solid #FDE68A;
+}
+
+.content-block--task .content-heading {
+  color: #B45309;
+}
+
+.content-placeholder p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* --- Checkbox --- */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-row input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #D1D5DB;
+  border-radius: 4px;
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Checkmark */
+.checkbox-custom::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.checkbox-row input:checked + .checkbox-custom {
+  background-color: #2563EB;
+  border-color: #2563EB;
+}
+
+.checkbox-row input:checked + .checkbox-custom::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.checkbox-row input:focus-visible + .checkbox-custom {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+.checkbox-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+}
+
+.checkbox-row input:checked ~ .checkbox-label {
+  color: #2563EB;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+  padding: 48px 0;
+  text-align: center;
+  border-top: 1px solid #E5E7EB;
+}
+
+.footer p {
+  font-size: 13px;
+  color: #9CA3AF;
+}
+
+/* ============================================
+   Content Typography & Elements
+   ============================================ */
+
+/* Paragraphs inside content sections */
+.content-placeholder p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.content-placeholder p:last-child {
+  margin-bottom: 0;
+}
+
+/* Sub-headings (h4) within sections */
+.content-placeholder h4 {
+  font-size: 16px;
+  font-weight: 650;
+  color: #1A1A1A;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.content-placeholder h4:first-child {
+  margin-top: 0;
+}
+
+/* Ordered & unordered lists */
+.content-placeholder ul,
+.content-placeholder ol {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+.content-placeholder li {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.content-placeholder li:last-child {
+  margin-bottom: 0;
+}
+
+/* Nested lists */
+.content-placeholder li ul,
+.content-placeholder li ol {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* Bold / strong */
+.content-placeholder strong {
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+/* --- Prompt Blockquotes (AI prompts & responses) --- */
+.content-placeholder blockquote {
+  position: relative;
+  margin: 16px 0;
+  padding: 16px 20px;
+  background: #F0F4FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #1E3A5F;
+}
+
+.content-placeholder blockquote p {
+  color: #1E3A5F;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.content-placeholder blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* AI response blockquotes — styled differently */
+.content-placeholder blockquote.ai-response {
+  background: #F0FDF4;
+  border-left-color: #16A34A;
+  color: #14532D;
+}
+
+.content-placeholder blockquote.ai-response p {
+  color: #14532D;
+}
+
+/* --- Code Blocks --- */
+.content-placeholder pre {
+  margin: 16px 0;
+  border-radius: 8px;
+  overflow-x: auto;
+  background: #1E293B;
+  border: 1px solid #334155;
+}
+
+.content-placeholder pre code {
+  display: block;
+  padding: 16px 20px;
+  font-family: "SF Mono", "Fira Code", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #E2E8F0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Inline code */
+.content-placeholder code {
+  font-family: "SF Mono", "Fira Code", Consolas, monospace;
+  font-size: 13px;
+  background: #F1F5F9;
+  color: #0F172A;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #E2E8F0;
+}
+
+/* Reset inline code styling inside pre blocks */
+.content-placeholder pre code {
+  background: none;
+  border: none;
+  padding: 16px 20px;
+  border-radius: 0;
+  color: #E2E8F0;
+}
+
+/* --- Tables --- */
+.content-placeholder .table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+}
+
+.content-placeholder table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.content-placeholder thead {
+  background: #F8FAFC;
+}
+
+.content-placeholder th {
+  padding: 10px 14px;
+  font-weight: 600;
+  color: #1A1A1A;
+  text-align: left;
+  border-bottom: 2px solid #E5E7EB;
+  white-space: nowrap;
+}
+
+.content-placeholder td {
+  padding: 10px 14px;
+  color: #374151;
+  border-bottom: 1px solid #F3F4F6;
+  vertical-align: top;
+}
+
+.content-placeholder tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.content-placeholder tbody tr:hover {
+  background: #F8FAFC;
+}
+
+/* --- Checklists --- */
+.content-placeholder .checklist {
+  list-style: none;
+  padding-left: 0;
+  margin: 12px 0;
+}
+
+.content-placeholder .checklist li {
+  margin-bottom: 0;
+}
+
+.content-placeholder .checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #374151;
+  cursor: default;
+}
+
+.content-placeholder .checklist input[type="checkbox"] {
+  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #2563EB;
+  cursor: pointer;
+}
+
+/* --- Step indicators --- */
+.content-placeholder .step-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #2563EB;
+  margin-bottom: 4px;
+  margin-top: 16px;
+}
+
+/* --- Horizontal Rule --- */
+.content-placeholder hr {
+  border: none;
+  border-top: 1px solid #E5E7EB;
+  margin: 20px 0;
+}
+
+/* --- Note/callout boxes --- */
+.content-placeholder .note {
+  margin: 16px 0;
+  padding: 14px 16px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #92400E;
+}
+
+.content-placeholder .note p {
+  color: #92400E;
+  font-size: 14px;
+}
+
+/* CSV / data block styling */
+.content-placeholder pre.data-block {
+  background: #FAFAFA;
+  border: 1px solid #E5E7EB;
+}
+
+.content-placeholder pre.data-block code {
+  color: #374151;
+  font-size: 12px;
+}
+
+/* ============================================
+   Landing Page — Card Links
+   ============================================ */
+.module-card-link {
+  display: block;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.module-card-link:hover {
+  border-color: #2563EB;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+  transform: translateY(-2px);
+}
+
+.module-card-link .module-title {
+  padding-right: 0;
+}
+
+.module-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6B7280;
+  margin-top: 8px;
+}
+
+.module-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.module-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9CA3AF;
+}
+
+.module-status.status-done {
+  color: #16A34A;
+}
+
+.module-arrow {
+  color: #D1D5DB;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.module-card-link:hover .module-arrow {
+  color: #2563EB;
+  transform: translateX(4px);
+}
+
+/* ============================================
+   Module Page — Top Navigation
+   ============================================ */
+.module-nav-top {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 250, 250, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid #E5E7EB;
+  padding: 12px 0;
+}
+
+.back-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2563EB;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.back-link:hover {
+  opacity: 0.7;
+}
+
+/* ============================================
+   Module Page — Layout
+   ============================================ */
+.module-page {
+  padding: 40px 0 0;
+}
+
+.module-page-header {
+  margin-bottom: 32px;
+}
+
+.module-page-header .module-number {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.module-page-title {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #1A1A1A;
+  margin-bottom: 12px;
+}
+
+.module-page-header .module-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Module page content blocks — no collapse, always visible */
+.module-page .content-block {
+  padding: 24px 0;
+  border-top: 1px solid #E5E7EB;
+}
+
+.module-page .content-block:first-of-type {
+  border-top: 2px solid #E5E7EB;
+}
+
+.module-page .content-heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9CA3AF;
+  margin-bottom: 16px;
+}
+
+.module-page .content-block--task {
+  background: #FFFBEB;
+  margin: 0 -24px;
+  padding: 24px;
+  border-top: 1px solid #FDE68A;
+  border-bottom: 1px solid #FDE68A;
+}
+
+.module-page .content-block--task .content-heading {
+  color: #B45309;
+}
+
+/* Checkbox standalone (on module pages) */
+.checkbox-row-standalone {
+  padding: 24px 0;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* ============================================
+   Module Page — Bottom Navigation
+   ============================================ */
+.module-nav-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  border-top: 1px solid #E5E7EB;
+  gap: 16px;
+}
+
+.nav-prev,
+.nav-next {
+  font-size: 15px;
+  font-weight: 500;
+  color: #2563EB;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.nav-prev:hover,
+.nav-next:hover {
+  opacity: 0.7;
+}
+
+.nav-next {
+  margin-left: auto;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+/* Small phones */
+@media (max-width: 480px) {
+  .hero {
+    padding: 48px 0 32px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+  }
+
+  .module-header {
+    padding: 16px;
+  }
+
+  .module-card-link {
+    padding: 16px;
+  }
+
+  .module-content {
+    padding: 0 16px;
+  }
+
+  .module-card.is-open .module-content {
+    padding: 0 16px 16px;
+  }
+
+  .content-block--task {
+    margin: 0 -16px;
+    padding: 16px;
+  }
+
+  .module-page .content-block--task {
+    margin: 0 -24px;
+    padding: 16px;
+  }
+
+  .module-title {
+    font-size: 17px;
+  }
+
+  .module-page-title {
+    font-size: 28px;
+  }
+
+  .module-badges {
+    gap: 4px;
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .module-chevron {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  /* Content elements on small screens */
+  .content-placeholder pre code {
+    font-size: 12px;
+    padding: 12px 14px;
+  }
+
+  .content-placeholder th,
+  .content-placeholder td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .content-placeholder blockquote {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .content-placeholder blockquote p {
+    font-size: 13px;
+  }
+}
+
+/* Tablet and up refinements */
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 56px;
+  }
+
+  .container {
+    padding: 0 32px;
+  }
+}

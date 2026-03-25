@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html class="dark" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Модуль 1: Промпт-инженерия для PM — AI.PM_LABS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-primary": "#690100",
+                "on-secondary": "#2f3131",
+                "primary-fixed-dim": "#ffb4a8",
+                "surface-container-high": "#2a2a2a",
+                "on-secondary-fixed-variant": "#454747",
+                "surface-bright": "#393939",
+                "secondary-fixed": "#e3e2e2",
+                "inverse-surface": "#e2e2e2",
+                "secondary-container": "#454747",
+                "on-primary-container": "#5c0000",
+                "error-container": "#93000a",
+                "surface-tint": "#ffb4a8",
+                "primary-container": "#ff5540",
+                "secondary-fixed-dim": "#c6c6c6",
+                "on-tertiary": "#2d3133",
+                "inverse-on-surface": "#303030",
+                "on-tertiary-fixed-variant": "#444749",
+                "surface-container-low": "#1b1b1b",
+                "on-primary-fixed-variant": "#930100",
+                "background": "#131313",
+                "on-tertiary-fixed": "#191c1e",
+                "surface-container-lowest": "#0e0e0e",
+                "outline": "#b18780",
+                "surface-dim": "#131313",
+                "error": "#ffb4ab",
+                "on-surface-variant": "#ebbbb4",
+                "inverse-primary": "#c00100",
+                "primary-fixed": "#ffdad4",
+                "on-primary-fixed": "#410000",
+                "primary": "#ffb4a8",
+                "on-secondary-container": "#b5b5b5",
+                "secondary": "#c6c6c6",
+                "on-secondary-fixed": "#1a1c1c",
+                "surface-container": "#1f1f1f",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "on-error-container": "#ffdad6",
+                "tertiary-fixed": "#e0e3e5",
+                "on-surface": "#e2e2e2",
+                "surface-container-highest": "#353535",
+                "surface-variant": "#353535",
+                "tertiary": "#c4c7c9",
+                "tertiary-container": "#8e9193",
+                "on-background": "#e2e2e2",
+                "on-error": "#690005",
+                "outline-variant": "#603e39",
+                "on-tertiary-container": "#272a2c",
+                "surface": "#131313"
+            },
+            fontFamily: {
+                "headline": ["Space Grotesk", "Inter", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Space Grotesk", "Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+    },
+}
+</script>
+<style>
+.dot-matrix {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+.glass-panel {
+    backdrop-filter: blur(20px);
+    background-color: rgba(53, 53, 53, 0.6);
+}
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+}
+
+/* Content prose styles */
+.module-prose p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose h3 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+.module-prose h4 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 1.75rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+}
+.module-prose strong {
+    color: #e2e2e2;
+    font-weight: 600;
+}
+.module-prose em {
+    color: rgba(226, 226, 226, 0.7);
+}
+.module-prose a {
+    color: #ffb4a8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.module-prose a:hover {
+    color: #ffdad4;
+}
+.module-prose blockquote {
+    border-left: 3px solid #ffb4a8;
+    padding: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+    background: rgba(31, 31, 31, 0.8);
+    border-radius: 0 0.125rem 0.125rem 0;
+}
+.module-prose blockquote p {
+    margin-bottom: 0.5rem;
+    color: rgba(226, 226, 226, 0.7);
+    font-style: italic;
+}
+.module-prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+.module-prose pre {
+    background: #0e0e0e;
+    border: 1px solid rgba(96, 62, 57, 0.3);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.module-prose pre code {
+    color: rgba(226, 226, 226, 0.75);
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+}
+.module-prose code {
+    background: rgba(31, 31, 31, 0.8);
+    color: #ffb4a8;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.125rem;
+    font-size: 0.875em;
+    border: 1px solid rgba(96, 62, 57, 0.2);
+}
+.module-prose ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+}
+.module-prose ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    width: 6px;
+    height: 6px;
+    background: #ffb4a8;
+    border-radius: 1px;
+}
+.module-prose ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+    counter-reset: ol-counter;
+}
+.module-prose ol > li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+    counter-increment: ol-counter;
+}
+.module-prose ol > li::before {
+    content: counter(ol-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffb4a8;
+    background: rgba(255, 85, 64, 0.12);
+    width: 1.4rem;
+    height: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.125rem;
+}
+/* Nested lists */
+.module-prose ul ul,
+.module-prose ol ul,
+.module-prose ul ol,
+.module-prose ol ol {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+.module-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+}
+.module-prose thead th {
+    font-family: "Inter", sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(226, 226, 226, 0.6);
+    background: #1b1b1b;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.3);
+    font-weight: 600;
+}
+.module-prose tbody td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.12);
+    color: rgba(226, 226, 226, 0.75);
+    vertical-align: top;
+}
+.module-prose tbody tr:hover {
+    background: rgba(42, 42, 42, 0.4);
+}
+.module-prose hr {
+    border: none;
+    height: 1px;
+    background: rgba(96, 62, 57, 0.25);
+    margin: 2rem 0;
+}
+.module-prose .note,
+.module-prose .data-block {
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin: 1rem 0;
+}
+.module-prose .step-label {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: #ffb4a8;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.module-prose .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+/* Checklist items */
+.module-prose .checklist {
+    list-style: none;
+    padding-left: 0;
+}
+.module-prose .checklist li {
+    padding-left: 0;
+    margin-bottom: 0.4rem;
+}
+.module-prose .checklist li::before {
+    display: none;
+}
+.module-prose .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: rgba(226, 226, 226, 0.75);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.module-prose .checklist input[type="checkbox"] {
+    margin-top: 0.3rem;
+    accent-color: #ffb4a8;
+    flex-shrink: 0;
+}
+
+/* Module completion checkbox */
+.completion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+.completion-checkbox:hover {
+    border-color: rgba(255, 180, 168, 0.3);
+    background: rgba(42, 42, 42, 0.5);
+}
+.completion-checkbox input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: #ffb4a8;
+    cursor: pointer;
+}
+.completion-checkbox span {
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(226, 226, 226, 0.7);
+}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-8 h-16">
+    <a href="/" class="font-headline text-xl font-bold text-on-surface tracking-tighter hover:text-primary transition-colors">AI.PM_LABS</a>
+    <a class="font-body uppercase tracking-[0.05em] text-sm text-on-surface/60 hover:text-primary transition-colors duration-300 flex items-center space-x-1" href="/"><span class="material-symbols-outlined text-base">arrow_back</span><span>Все модули</span></a>
+</nav>
+
+<!-- Main Content -->
+<main class="pt-20 pb-16 min-h-screen">
+    <div class="max-w-4xl mx-auto px-6 md:px-8">
+
+        <!-- Back link -->
+        <a href="/" class="inline-flex items-center space-x-2 text-on-surface/50 hover:text-primary transition-colors mb-8 group">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            <span class="font-body text-xs tracking-[0.1em] uppercase">Назад к модулям</span>
+        </a>
+
+        <!-- Module Header -->
+        <header class="mb-12">
+            <!-- Phase label -->
+            <div class="flex items-center space-x-4 mb-4">
+                <span class="font-headline text-[0.6875rem] text-primary tracking-[0.3em] uppercase opacity-80">MODULE_01</span>
+                <div class="h-[1px] w-12 bg-outline-variant/30"></div>
+                <span class="font-body text-[0.6875rem] text-on-surface/40 tracking-[0.3em] uppercase">Начальный</span>
+            </div>
+            <!-- Title -->
+            <h1 class="font-body text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter text-on-surface mb-6">Промпт-инженерия для PM</h1>
+            <!-- Meta badges -->
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-green-400">
+                    <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+                    <span>Начальный</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-headline text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">terminal</span>
+                    <span>ChatGPT / Claude</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">schedule</span>
+                    <span>25 мин</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <article class="module-page">
+
+            <!-- Section: Теория -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Теория</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">THEORY</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p>Ты уже умеешь общаться с ChatGPT -- задавать вопросы, получать ответы, иногда удивляться, насколько это полезно. Но есть огромная разница между "спросить у AI" и "получить от AI именно то, что нужно для работы". Промпт-инженерия -- это не про код и не про разработчиков. Это навык формулирования запросов, который напрямую влияет на качество твоих решений как продакт-менеджера.</p>
+                <p>Почему это важно именно для PM? Потому что ты работаешь с текстом каждый день: пишешь PRD, анализируешь отзывы, формулируешь гипотезы, готовишь презентации. AI может ускорить всё это в разы, но только если ты умеешь с ним разговаривать правильно.</p>
+
+                <h4>Фреймворк RCTFC: пять элементов сильного промпта</h4>
+                <ol>
+                  <li><strong>Role (Роль)</strong> -- кем AI должен себя представить. "Ты -- UX-исследователь с 10-летним опытом в EdTech" даст совершенно другой результат, чем просто "проанализируй отзывы".</li>
+                  <li><strong>Context (Контекст)</strong> -- что AI должен знать о ситуации. Расскажи про Babel, целевую аудиторию, рынок, текущую проблему.</li>
+                  <li><strong>Task (Задача)</strong> -- что конкретно нужно сделать. Не "помоги с анализом", а "выдели топ-5 болей пользователей и ранжируй их по частоте упоминания".</li>
+                  <li><strong>Format (Формат)</strong> -- как должен выглядеть ответ. Таблица, буллеты, MECE-структура, слайд с заголовком и тремя тезисами.</li>
+                  <li><strong>Constraints (Ограничения)</strong> -- рамки и условия. "Не более 200 слов", "только на основе предоставленных данных", "учитывай рынок СНГ".</li>
+                </ol>
+
+                <p><strong>Системные промпты</strong> -- это инструкции, которые задают поведение AI на всю сессию. Представь, что ты нанимаешь ассистента и в первый день объясняешь ему правила работы. Системный промпт -- это именно такой "онбординг". В ChatGPT ты можешь задать его через Custom Instructions, в Claude -- просто первым сообщением.</p>
+
+                <p><strong>Температура и креативность.</strong> У AI есть параметр temperature (0-1). Низкая температура (0-0.3) -- точные, предсказуемые ответы (для анализа данных, фактчекинга). Высокая (0.7-1) -- креативные, разнообразные (для брейншторма, генерации идей). Для большинства PM-задач оптимальна средняя температура (0.3-0.5).</p>
+
+                <h4>Примеры промптов для PM в EdTech</h4>
+                <blockquote>
+                  <p>"Ты -- UX-исследователь, специализирующийся на приложениях для изучения языков. Проанализируй эти отзывы пользователей и выдели топ-3 болевые точки. Ответ оформи в виде таблицы: Боль | Частота | Цитата из отзыва | Рекомендация."</p>
+                </blockquote>
+                <blockquote>
+                  <p>"Выступи в роли продуктового аналитика EdTech-компании. У нас упал retention D7 с 35% до 28% за последний месяц. Предложи 5 гипотез, почему это могло произойти, учитывая, что мы -- приложение для изучения языков с моделью freemium. Для каждой гипотезы укажи, как её проверить."</p>
+                </blockquote>
+                <blockquote>
+                  <p>"Ты -- стратегический консультант в сфере EdTech. Babel -- приложение для изучения языков, конкурирующее с Duolingo и Babbel. Составь SWOT-анализ Babel в формате таблицы 2x2 с конкретными примерами для каждого квадранта."</p>
+                </blockquote>
+                </div>
+            </section>
+
+            <!-- Section: Пример -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Пример</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">EXAMPLE</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p><strong>Задача:</strong> Создать "Ассистента для конкурентного анализа" -- промпт, который можно использовать регулярно для мониторинга конкурентов Babel.</p>
+
+                <p class="step-label">Шаг 1: Задаём роль</p>
+                <p>Начнём с определения экспертизы, которую мы хотим получить от AI:</p>
+                <pre><code>Ты — старший продуктовый аналитик с 8-летним опытом в EdTech-индустрии,
+специализирующийся на конкурентном анализе приложений для изучения языков.
+Ты глубоко понимаешь модели монетизации, механики геймификации и метрики
+удержания в этом сегменте.</code></pre>
+                <p>Почему это важно: без роли AI даст обобщённый ответ. С ролью -- ответ будет учитывать специфику индустрии, правильную терминологию и релевантные метрики.</p>
+
+                <p class="step-label">Шаг 2: Даём контекст</p>
+                <p>Теперь расскажем AI о ситуации:</p>
+                <pre><code>Контекст: Babel — приложение для изучения иностранных языков, ориентированное
+на русскоязычных пользователей. Основные направления: английский, немецкий,
+испанский. Модель: freemium с подпиской. MAU: ~500K. Основные конкуренты на
+глобальном рынке: Duolingo (геймификация, огромная база), Babbel (фокус на
+разговорных навыках), Busuu (сообщество носителей языка). На российском рынке
+также конкурируем с Skyeng и Puzzle English.</code></pre>
+
+                <p class="step-label">Шаг 3: Формулируем задачу</p>
+                <p>Конкретная, измеримая задача:</p>
+                <pre><code>Задача: Проведи сравнительный анализ Babel с тремя основными конкурентами
+(Duolingo, Babbel, Busuu) по следующим параметрам:
+1. Ключевые фичи и уникальные selling points
+2. Модель монетизации и ценообразование
+3. Стратегия удержания пользователей (retention mechanics)
+4. Сильные и слабые стороны каждого продукта
+5. Возможности, которые Babel может использовать</code></pre>
+
+                <p class="step-label">Шаг 4: Указываем формат и ограничения</p>
+                <pre><code>Формат ответа:
+- Сравнительная таблица по параметрам 1-3
+- SWOT для каждого конкурента (кратко, по 2-3 пункта на квадрант)
+- Топ-3 рекомендации для Babel с обоснованием
+
+Ограничения:
+- Используй только публично доступную информацию
+- Фокусируйся на мобильных приложениях (не веб-версии)
+- Приоритизируй инсайты, релевантные для русскоязычного рынка</code></pre>
+
+                <p class="step-label">Полный промпт (собираем всё вместе)</p>
+                <pre><code>Ты — старший продуктовый аналитик с 8-летним опытом в EdTech-индустрии,
+специализирующийся на конкурентном анализе приложений для изучения языков.
+
+Контекст: Babel — приложение для изучения иностранных языков, ориентированное
+на русскоязычных пользователей. Основные направления: английский, немецкий,
+испанский. Модель: freemium с подпиской. MAU: ~500K. Основные конкуренты:
+Duolingo, Babbel, Busuu. На российском рынке: Skyeng, Puzzle English.
+
+Задача: Проведи сравнительный анализ Babel с Duolingo, Babbel и Busuu по
+параметрам: ключевые фичи, монетизация, стратегия удержания, сильные/слабые
+стороны, возможности для Babel.
+
+Формат: сравнительная таблица + SWOT по каждому конкуренту (кратко) + топ-3
+рекомендации для Babel.
+
+Ограничения: только публичная информация, фокус на мобильных приложениях,
+приоритет — русскоязычный рынок.</code></pre>
+
+                <h4>Реалистичный ответ AI</h4>
+
+                <p><strong>Сравнительная таблица</strong></p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Параметр</th>
+                        <th>Duolingo</th>
+                        <th>Babbel</th>
+                        <th>Busuu</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Ключевые фичи</strong></td>
+                        <td>Геймификация (стрики, лиги, XP), короткие уроки (3-5 мин), AI-персонажи для диалогов, подкасты</td>
+                        <td>Разговорные сценарии, уроки от лингвистов, распознавание речи, офлайн-режим</td>
+                        <td>Сообщество носителей (проверка заданий), официальные сертификаты McGraw-Hill, персональный план</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Монетизация</strong></td>
+                        <td>Freemium: Super Duolingo $6.99/мес (без рекламы, безлимитные сердца), Family Plan $9.99/мес</td>
+                        <td>Только подписка: $13.95/мес (1 язык), $6.95/мес при годовой оплате, Babbel Live (тьюторы) от $99/мес</td>
+                        <td>Freemium: Premium $9.99/мес, Premium Plus $13.99/мес (AI-тьютор + коррекция от носителей)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Retention-механики</strong></td>
+                        <td>Стрики + напоминания, ежедневные лиги, социальное давление (друзья), сезонные ивенты</td>
+                        <td>Персональный план повторения, напоминания, прогресс по навыкам</td>
+                        <td>Еженедельные цели, взаимная проверка заданий, сертификаты как мотивация</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p><strong>SWOT (кратко)</strong></p>
+
+                <p><em>Duolingo:</em></p>
+                <ul>
+                  <li><strong>Сильные:</strong> Огромная база (50M+ DAU), лучшая геймификация, сильный бренд</li>
+                  <li><strong>Слабые:</strong> Поверхностное обучение, слабый speaking, мало языков для русскоговорящих</li>
+                  <li><strong>Возможности:</strong> AI-тьюторы, корпоративный сегмент</li>
+                  <li><strong>Угрозы:</strong> Насыщение рынка, критика эффективности</li>
+                </ul>
+
+                <p><em>Babbel:</em></p>
+                <ul>
+                  <li><strong>Сильные:</strong> Качественный контент, фокус на разговорной практике, офлайн</li>
+                  <li><strong>Слабые:</strong> Нет бесплатной версии (барьер входа), слабая геймификация</li>
+                  <li><strong>Возможности:</strong> Live-тьюторы, B2B-рынок</li>
+                  <li><strong>Угрозы:</strong> Ценовая конкуренция с Duolingo</li>
+                </ul>
+
+                <p><em>Busuu:</em></p>
+                <ul>
+                  <li><strong>Сильные:</strong> Уникальное сообщество, сертификаты, AI-тьютор</li>
+                  <li><strong>Слабые:</strong> Маленькая база, UX уступает Duolingo, мало маркетинга</li>
+                  <li><strong>Возможности:</strong> Партнёрства с университетами, рынок B2B</li>
+                  <li><strong>Угрозы:</strong> Зависимость от активности сообщества</li>
+                </ul>
+
+                <p><strong>Топ-3 рекомендации для Babel:</strong></p>
+                <ol>
+                  <li><strong>AI-тьютор для разговорной практики.</strong> Duolingo уже внедрил AI-диалоги, Busuu -- AI-коррекцию. Babel должен создать AI-тьютора с фокусом на произношении -- это слабое место всех конкурентов для русскоязычных пользователей (специфические фонетические трудности).</li>
+                  <li><strong>Гибридная модель "сообщество + AI".</strong> Взять лучшее от Busuu (проверка носителями) и усилить AI-автоматизацией. Это позволит масштабировать персонализированное обучение без пропорционального роста затрат.</li>
+                  <li><strong>Локальный контент для русскоязычного рынка.</strong> Ни один глобальный конкурент не адаптирует контент под специфику русскоязычных учеников (ложные друзья переводчика, типичные ошибки, культурный контекст). Это может стать ключевым дифференциатором.</li>
+                </ol>
+
+                <hr>
+                <p>Обрати внимание: один хорошо составленный промпт дал структурированный анализ, на который вручную ушло бы несколько часов. Но помни -- AI работает на основе публичных данных, которые могут быть устаревшими. Всегда верифицируй ключевые факты (особенно цены и метрики).</p>
+                </div>
+            </section>
+
+            <!-- Section: Твоё задание -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary-container"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Твоё задание</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">ASSIGNMENT</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-primary-container/30">
+                    <p><strong>Создай промпт для AI-ассистента, который поможет тебе анализировать фичи конкурентов Babel.</strong></p>
+
+                <p>Промпт должен включать все пять элементов фреймворка RCTFC:</p>
+                <ul>
+                  <li>Роль (кто AI в этом диалоге)</li>
+                  <li>Контекст (о Babel и рыночной ситуации)</li>
+                  <li>Задачу (конкретно, что нужно проанализировать)</li>
+                  <li>Формат ответа (таблица, буллеты, структура)</li>
+                  <li>Ограничения (рамки и условия)</li>
+                </ul>
+
+                <h4>Что нужно сделать</h4>
+                <ol>
+                  <li>Напиши промпт по фреймворку RCTFC</li>
+                  <li>Протестируй его на трёх конкурентах (выбери любых из: Duolingo, Babbel, Busuu, Skyeng, Puzzle English, Lingualeo, Memrise)</li>
+                  <li>Запусти тот же промпт для каждого конкурента отдельно и сравни глубину ответов</li>
+                  <li>Модифицируй промпт, если результат недостаточно детальный -- добавь уточнения</li>
+                </ol>
+
+                <h4>Чек-лист для самопроверки</h4>
+                <ul class="checklist">
+                  <li><label><input type="checkbox"> Промпт содержит чёткую роль с указанием экспертизы</label></li>
+                  <li><label><input type="checkbox"> Контекст включает информацию о Babel (продукт, аудитория, рынок)</label></li>
+                  <li><label><input type="checkbox"> Задача сформулирована конкретно (не "проанализируй", а "сравни по параметрам X, Y, Z")</label></li>
+                  <li><label><input type="checkbox"> Указан формат ответа (таблица / буллеты / структура)</label></li>
+                  <li><label><input type="checkbox"> Есть хотя бы одно ограничение (объём, фокус, источники)</label></li>
+                  <li><label><input type="checkbox"> Промпт протестирован на 3+ конкурентах</label></li>
+                  <li><label><input type="checkbox"> Результаты сравнены между собой -- видны паттерны и различия</label></li>
+                  <li><label><input type="checkbox"> Ты итерировала промпт хотя бы один раз (улучшила формулировку после первого результата)</label></li>
+                </ul>
+                </div>
+            </section>
+
+            <!-- Completion checkbox -->
+            <div class="mt-12 mb-8">
+                <label class="completion-checkbox">
+                    <input type="checkbox" class="module-checkbox" data-module="1">
+                    <span>Задание выполнено</span>
+                </label>
+            </div>
+
+            <!-- Prev / Next Navigation -->
+            <nav class="flex items-center justify-between py-8 border-t border-outline-variant/15">
+                
+                <a href="/module/2" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors ml-auto"><span>Следующий модуль</span><span class="material-symbols-outlined text-base">chevron_right</span></a>
+            </nav>
+        </article>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-12 px-6 md:px-8 bg-background border-t border-on-surface/10">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30">
+            AI.PM_LABS 2026
+        </div>
+        <div class="flex gap-8">
+            <a class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30 hover:text-on-surface transition-colors" href="/">Модули</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Dot-matrix decorative strip -->
+<div class="h-6 w-full dot-matrix opacity-5 text-primary"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

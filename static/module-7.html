@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html class="dark" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Модуль 7: AI для A/B тестов — AI.PM_LABS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-primary": "#690100",
+                "on-secondary": "#2f3131",
+                "primary-fixed-dim": "#ffb4a8",
+                "surface-container-high": "#2a2a2a",
+                "on-secondary-fixed-variant": "#454747",
+                "surface-bright": "#393939",
+                "secondary-fixed": "#e3e2e2",
+                "inverse-surface": "#e2e2e2",
+                "secondary-container": "#454747",
+                "on-primary-container": "#5c0000",
+                "error-container": "#93000a",
+                "surface-tint": "#ffb4a8",
+                "primary-container": "#ff5540",
+                "secondary-fixed-dim": "#c6c6c6",
+                "on-tertiary": "#2d3133",
+                "inverse-on-surface": "#303030",
+                "on-tertiary-fixed-variant": "#444749",
+                "surface-container-low": "#1b1b1b",
+                "on-primary-fixed-variant": "#930100",
+                "background": "#131313",
+                "on-tertiary-fixed": "#191c1e",
+                "surface-container-lowest": "#0e0e0e",
+                "outline": "#b18780",
+                "surface-dim": "#131313",
+                "error": "#ffb4ab",
+                "on-surface-variant": "#ebbbb4",
+                "inverse-primary": "#c00100",
+                "primary-fixed": "#ffdad4",
+                "on-primary-fixed": "#410000",
+                "primary": "#ffb4a8",
+                "on-secondary-container": "#b5b5b5",
+                "secondary": "#c6c6c6",
+                "on-secondary-fixed": "#1a1c1c",
+                "surface-container": "#1f1f1f",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "on-error-container": "#ffdad6",
+                "tertiary-fixed": "#e0e3e5",
+                "on-surface": "#e2e2e2",
+                "surface-container-highest": "#353535",
+                "surface-variant": "#353535",
+                "tertiary": "#c4c7c9",
+                "tertiary-container": "#8e9193",
+                "on-background": "#e2e2e2",
+                "on-error": "#690005",
+                "outline-variant": "#603e39",
+                "on-tertiary-container": "#272a2c",
+                "surface": "#131313"
+            },
+            fontFamily: {
+                "headline": ["Space Grotesk", "Inter", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Space Grotesk", "Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+    },
+}
+</script>
+<style>
+.dot-matrix {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+.glass-panel {
+    backdrop-filter: blur(20px);
+    background-color: rgba(53, 53, 53, 0.6);
+}
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+}
+
+/* Content prose styles */
+.module-prose p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose h3 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+.module-prose h4 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e2e2e2;
+    margin-top: 1.75rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+}
+.module-prose strong {
+    color: #e2e2e2;
+    font-weight: 600;
+}
+.module-prose em {
+    color: rgba(226, 226, 226, 0.7);
+}
+.module-prose a {
+    color: #ffb4a8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.module-prose a:hover {
+    color: #ffdad4;
+}
+.module-prose blockquote {
+    border-left: 3px solid #ffb4a8;
+    padding: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+    background: rgba(31, 31, 31, 0.8);
+    border-radius: 0 0.125rem 0.125rem 0;
+}
+.module-prose blockquote p {
+    margin-bottom: 0.5rem;
+    color: rgba(226, 226, 226, 0.7);
+    font-style: italic;
+}
+.module-prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+.module-prose pre {
+    background: #0e0e0e;
+    border: 1px solid rgba(96, 62, 57, 0.3);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.module-prose pre code {
+    color: rgba(226, 226, 226, 0.75);
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+}
+.module-prose code {
+    background: rgba(31, 31, 31, 0.8);
+    color: #ffb4a8;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.125rem;
+    font-size: 0.875em;
+    border: 1px solid rgba(96, 62, 57, 0.2);
+}
+.module-prose ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+}
+.module-prose ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+}
+.module-prose ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    width: 6px;
+    height: 6px;
+    background: #ffb4a8;
+    border-radius: 1px;
+}
+.module-prose ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+    counter-reset: ol-counter;
+}
+.module-prose ol > li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.7;
+    color: rgba(226, 226, 226, 0.8);
+    counter-increment: ol-counter;
+}
+.module-prose ol > li::before {
+    content: counter(ol-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffb4a8;
+    background: rgba(255, 85, 64, 0.12);
+    width: 1.4rem;
+    height: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.125rem;
+}
+/* Nested lists */
+.module-prose ul ul,
+.module-prose ol ul,
+.module-prose ul ol,
+.module-prose ol ol {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+.module-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+}
+.module-prose thead th {
+    font-family: "Inter", sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(226, 226, 226, 0.6);
+    background: #1b1b1b;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.3);
+    font-weight: 600;
+}
+.module-prose tbody td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(96, 62, 57, 0.12);
+    color: rgba(226, 226, 226, 0.75);
+    vertical-align: top;
+}
+.module-prose tbody tr:hover {
+    background: rgba(42, 42, 42, 0.4);
+}
+.module-prose hr {
+    border: none;
+    height: 1px;
+    background: rgba(96, 62, 57, 0.25);
+    margin: 2rem 0;
+}
+.module-prose .note,
+.module-prose .data-block {
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin: 1rem 0;
+}
+.module-prose .step-label {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: #ffb4a8;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.module-prose .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+/* Checklist items */
+.module-prose .checklist {
+    list-style: none;
+    padding-left: 0;
+}
+.module-prose .checklist li {
+    padding-left: 0;
+    margin-bottom: 0.4rem;
+}
+.module-prose .checklist li::before {
+    display: none;
+}
+.module-prose .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: rgba(226, 226, 226, 0.75);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.module-prose .checklist input[type="checkbox"] {
+    margin-top: 0.3rem;
+    accent-color: #ffb4a8;
+    flex-shrink: 0;
+}
+
+/* Module completion checkbox */
+.completion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    background: rgba(31, 31, 31, 0.6);
+    border: 1px solid rgba(96, 62, 57, 0.2);
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+.completion-checkbox:hover {
+    border-color: rgba(255, 180, 168, 0.3);
+    background: rgba(42, 42, 42, 0.5);
+}
+.completion-checkbox input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: #ffb4a8;
+    cursor: pointer;
+}
+.completion-checkbox span {
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(226, 226, 226, 0.7);
+}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-8 h-16">
+    <a href="/" class="font-headline text-xl font-bold text-on-surface tracking-tighter hover:text-primary transition-colors">AI.PM_LABS</a>
+    <a class="font-body uppercase tracking-[0.05em] text-sm text-on-surface/60 hover:text-primary transition-colors duration-300 flex items-center space-x-1" href="/"><span class="material-symbols-outlined text-base">arrow_back</span><span>Все модули</span></a>
+</nav>
+
+<!-- Main Content -->
+<main class="pt-20 pb-16 min-h-screen">
+    <div class="max-w-4xl mx-auto px-6 md:px-8">
+
+        <!-- Back link -->
+        <a href="/" class="inline-flex items-center space-x-2 text-on-surface/50 hover:text-primary transition-colors mb-8 group">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            <span class="font-body text-xs tracking-[0.1em] uppercase">Назад к модулям</span>
+        </a>
+
+        <!-- Module Header -->
+        <header class="mb-12">
+            <!-- Phase label -->
+            <div class="flex items-center space-x-4 mb-4">
+                <span class="font-headline text-[0.6875rem] text-primary tracking-[0.3em] uppercase opacity-80">MODULE_07</span>
+                <div class="h-[1px] w-12 bg-outline-variant/30"></div>
+                <span class="font-body text-[0.6875rem] text-on-surface/40 tracking-[0.3em] uppercase">Продвинутый</span>
+            </div>
+            <!-- Title -->
+            <h1 class="font-body text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter text-on-surface mb-6">AI для A/B тестов</h1>
+            <!-- Meta badges -->
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-red-400">
+                    <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+                    <span>Продвинутый</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-headline text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">science</span>
+                    <span>Claude</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/15 font-body text-[0.625rem] tracking-[0.15em] uppercase text-on-surface/60">
+                    <span class="material-symbols-outlined text-sm">schedule</span>
+                    <span>35 мин</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <article class="module-page">
+
+            <!-- Section: Теория -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Теория</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">THEORY</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p>A/B тестирование -- это хлеб продакта. Но многие PM подходят к экспериментам поверхностно: "Поменяем цвет кнопки и посмотрим, что будет." AI может помочь на <strong>каждом этапе</strong> -- от формулировки гипотезы до интерпретации результатов, и делать это более системно, чем ты привыкла.</p>
+
+                <p><strong>Формулировка гипотез.</strong> Вместо интуитивного "кажется, надо поменять онбординг", попроси AI проанализировать данные и предложить структурированные гипотезы в формате: "Если мы [изменение], то [метрика] изменится на [ожидаемый эффект], потому что [обоснование]." AI хорош в том, чтобы генерировать множество гипотез, из которых ты выберешь самые перспективные.</p>
+
+                <p><strong>Расчёт размера выборки.</strong> Это то, что многие продакты пропускают или делают на глаз. Тебе нужно знать три вещи: текущую конверсию (baseline), минимальный эффект, который хочешь обнаружить (MDE -- minimum detectable effect), и уровень уверенности (обычно 95%). AI может рассчитать всё это и объяснить простыми словами, сколько пользователей нужно и сколько времени займёт эксперимент.</p>
+
+                <p><strong>Интерпретация результатов.</strong> Статистическая значимость (p-value) и доверительные интервалы звучат пугающе, но суть проста. P-value -- это вероятность того, что разница между вариантами случайна. Если p-value меньше 0.05, значит, с 95% уверенностью разница реальна. Доверительный интервал показывает диапазон, в который попадёт настоящий эффект. AI может объяснить результаты простым языком и помочь принять решение.</p>
+
+                <p><strong>Частые ошибки.</strong> PM часто останавливают тест, как только видят "победителя" -- это подглядывание (peeking) и оно искажает результаты. Другая ошибка -- тестировать слишком много изменений одновременно, когда невозможно понять, что именно сработало. AI поможет проверить дизайн эксперимента на такие ошибки ещё до запуска -- это называется "пре-мортем".</p>
+
+                <p><strong>Guardrail-метрики</strong> -- это то, что ты мониторишь, чтобы убедиться, что эксперимент не вредит чему-то важному. Например, ты тестируешь новый онбординг и смотришь на конверсию в регистрацию (primary), но guardrail -- это D7 retention. Если конверсия выросла, но retention упал, значит, ты привлекаешь менее качественных пользователей.</p>
+                </div>
+            </section>
+
+            <!-- Section: Пример -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Пример</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">EXAMPLE</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-outline-variant/15">
+                    <p>Давай спроектируем полноценный A/B тест для нового онбординга в приложении изучения языков.</p>
+
+                <p><strong>Проблема:</strong> Текущий онбординг состоит из 5 шагов. Аналитика показывает, что 40% пользователей уходят после шага 2 (выбор целей обучения). Retention Day 1 -- 35%, что ниже бенчмарка для EdTech-приложений (45-50%).</p>
+
+                <p class="step-label">Шаг 1: Генерируем гипотезы</p>
+                <p>Пишем в Claude:</p>
+                <blockquote>
+                  <p>"Я PM в приложении для изучения языков. Наш онбординг из 5 шагов теряет 40% пользователей на шаге 2 (выбор целей обучения). D1 retention -- 35%. Сгенерируй 5 гипотез, почему это происходит, и для каждой предложи конкретное изменение. Формат: "Если мы [изменение], то [метрика] изменится, потому что [причина]."</p>
+                </blockquote>
+                <p>Claude генерирует гипотезы. Например:</p>
+                <ul>
+                  <li>"Шаг с целями перегружен -- 8 вариантов вызывают паралич выбора. Если сократить до 3 главных целей, конверсия прохождения шага вырастет."</li>
+                  <li>"Пользователь ещё не увидел ценность продукта, а его уже просят принимать решения. Если показать мини-урок до выбора целей, D1 retention вырастет."</li>
+                  <li>"Шаг выглядит как обязательство, а не как помощь. Если переформулировать вопрос и добавить "можно изменить позже", конверсия вырастет."</li>
+                </ul>
+
+                <p class="step-label">Шаг 2: Проектируем эксперимент</p>
+                <p>Выбираем самую перспективную гипотезу (мини-урок до выбора целей) и пишем:</p>
+                <blockquote>
+                  <p>"Спроектируй A/B тест для гипотезы: "Если добавить 60-секундный мини-урок перед шагом выбора целей, то D1 retention вырастет с 35% до 40%, потому что пользователь увидит ценность продукта до принятия решений." Опиши контрольную и тестовую группы, что именно отличается, и опиши пользовательский путь для каждой группы."</p>
+                </blockquote>
+                <p>Claude описывает:</p>
+                <ul>
+                  <li><strong>Контроль (A):</strong> Текущий флоу -- регистрация, выбор языка, выбор целей, выбор уровня, выбор интенсивности, первый урок.</li>
+                  <li><strong>Вариант (B):</strong> Регистрация, выбор языка, <strong>мини-урок (3 интерактивных слайда по 20 сек)</strong>, выбор целей, выбор уровня (совмещён с интенсивностью), первый урок.</li>
+                </ul>
+
+                <p class="step-label">Шаг 3: Определяем метрики</p>
+                <blockquote>
+                  <p>"Определи метрики для этого эксперимента: primary, secondary и guardrail. Объясни, почему каждая важна."</p>
+                </blockquote>
+                <p>Claude предлагает:</p>
+                <ul>
+                  <li><strong>Primary:</strong> D1 Retention (возврат на следующий день) -- главная метрика, которую мы хотим улучшить.</li>
+                  <li><strong>Secondary:</strong> Completion rate онбординга, время до первого полного урока, количество завершённых уроков за первые 3 дня.</li>
+                  <li><strong>Guardrail:</strong> Время онбординга (не должно вырасти больше чем на 30 секунд), crash rate, количество обращений в поддержку.</li>
+                </ul>
+
+                <p class="step-label">Шаг 4: Рассчитываем выборку</p>
+                <blockquote>
+                  <p>"Рассчитай необходимый размер выборки. Текущий D1 retention -- 35%, хотим обнаружить рост до 40% (MDE = 5 процентных пунктов). Уровень значимости -- 95%, мощность теста -- 80%. Сколько пользователей нужно в каждой группе и сколько дней займёт тест, если у нас 2000 новых пользователей в день?"</p>
+                </blockquote>
+                <p>Claude считает и объясняет: нужно примерно 1,560 пользователей в каждой группе (итого 3,120). При 2,000 новых пользователей в день и сплите 50/50 тест займёт около 4 дней набора + 7 дней наблюдения за D7 retention. Итого: примерно 2 недели от начала до результатов.</p>
+
+                <p class="step-label">Шаг 5: Пишем бриф</p>
+                <blockquote>
+                  <p>"Напиши бриф эксперимента для команды разработки. Формат: цель, гипотеза, описание вариантов, метрики, размер выборки, длительность, критерии успеха, риски и план отката."</p>
+                </blockquote>
+                <p>Claude генерирует полный документ, который ты можешь отправить в Jira или Confluence.</p>
+                </div>
+            </section>
+
+            <!-- Section: Твоё задание -->
+            <section class="mb-12">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-2 bg-primary-container"></div>
+                    <h2 class="font-body text-xs tracking-[0.2em] uppercase text-on-surface/80">Твоё задание</h2>
+                    <div class="h-[1px] flex-1 bg-outline-variant/15"></div>
+                    <span class="font-headline text-[0.6rem] tracking-[0.3em] uppercase text-on-surface/30">ASSIGNMENT</span>
+                </div>
+                <div class="module-prose pl-0 md:pl-5 border-l-0 md:border-l border-primary-container/30">
+                    <p>Выбери экран или флоу в Babel (или придуманном приложении для изучения языков), где можно улучшить конверсию. С помощью AI:</p>
+                <ol>
+                  <li><strong>Сформулируй 3 гипотезы</strong> для улучшения -- в формате "Если мы... то... потому что..."</li>
+                  <li><strong>Выбери лучшую</strong> и спроектируй A/B тест -- опиши контроль и вариант, пользовательский путь для каждой группы.</li>
+                  <li><strong>Определи метрики</strong> -- primary, secondary и guardrail. Для каждой напиши, почему она важна и какой порог считаешь значимым.</li>
+                  <li><strong>Рассчитай необходимый размер выборки</strong> -- укажи текущую конверсию, ожидаемый эффект и количество пользователей в день.</li>
+                  <li><strong>Напиши бриф эксперимента</strong> для команды разработки -- готовый документ, который можно отправить инженерам.</li>
+                </ol>
+                </div>
+            </section>
+
+            <!-- Completion checkbox -->
+            <div class="mt-12 mb-8">
+                <label class="completion-checkbox">
+                    <input type="checkbox" class="module-checkbox" data-module="7">
+                    <span>Задание выполнено</span>
+                </label>
+            </div>
+
+            <!-- Prev / Next Navigation -->
+            <nav class="flex items-center justify-between py-8 border-t border-outline-variant/15">
+                <a href="/module/6" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors"><span class="material-symbols-outlined text-base">chevron_left</span><span>Предыдущий модуль</span></a>
+                <a href="/module/8" class="group flex items-center space-x-2 font-body text-xs tracking-[0.15em] uppercase text-on-surface/60 hover:text-primary transition-colors ml-auto"><span>Следующий модуль</span><span class="material-symbols-outlined text-base">chevron_right</span></a>
+            </nav>
+        </article>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-12 px-6 md:px-8 bg-background border-t border-on-surface/10">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30">
+            AI.PM_LABS 2026
+        </div>
+        <div class="flex gap-8">
+            <a class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface/30 hover:text-on-surface transition-colors" href="/">Модули</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Dot-matrix decorative strip -->
+<div class="h-6 w-full dot-matrix opacity-5 text-primary"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
